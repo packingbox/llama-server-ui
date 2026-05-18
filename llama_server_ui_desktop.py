@@ -12,7 +12,6 @@ import queue
 import glob
 import logging
 from logging.handlers import RotatingFileHandler
-import shutil
 import time
 
 try:
@@ -25,51 +24,44 @@ except ImportError:
     Image = None
     ImageDraw = None
 
-# ========== 确定基础目录（程序所在路径） ==========
+# ========== 常量定义 ==========
 if getattr(sys, 'frozen', False):
-    # 打包后的单文件
     BASE_DIR = os.path.dirname(sys.executable)
 else:
-    # 开发环境（脚本）
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 CONFIG_FILE = os.path.join(BASE_DIR, "llama_server_config.json")
 GEN_CONFIG_DIR = os.path.join(BASE_DIR, "config")
 os.makedirs(GEN_CONFIG_DIR, exist_ok=True)
-
 LOG_FILE = os.path.join(BASE_DIR, "llama_server_ui.log")
+
+LIGHT_THEME = {
+    "bg": "#F0F0F0",
+    "fg": "#000000",
+    "entry_bg": "#FFFFFF",
+    "entry_fg": "#000000",
+    "frame_bg": "#E8E8E8",
+    "label_bg": "#F0F0F0",
+    "text_bg": "#FFFFFF",
+    "text_fg": "#000000",
+    "highlight": "#0078D7",
+}
+DARK_THEME = {
+    "bg": "#1E1E1E",
+    "fg": "#E0E0E0",
+    "entry_bg": "#252526",
+    "entry_fg": "#E0E0E0",
+    "frame_bg": "#2D2D2D",
+    "label_bg": "#1E1E1E",
+    "text_bg": "#1E1E1E",
+    "text_fg": "#E0E0E0",
+    "highlight": "#0078D4",
+}
 
 class LlamaServerUI:
     def __init__(self, root):
-        self.LIGHT_THEME = {
-            "bg": "#F0F0F0",
-            "fg": "#000000",
-            "entry_bg": "#FFFFFF",
-            "entry_fg": "#000000",
-            "button_bg": "#E0E0E0",
-            "button_fg": "#000000",
-            "frame_bg": "#E8E8E8",
-            "label_bg": "#F0F0F0",
-            "text_bg": "#FFFFFF",
-            "text_fg": "#000000",
-            "highlight": "#0078D7",
-        }
-        self.DARK_THEME = {
-            "bg": "#2B2B2B",
-            "fg": "#E0E0E0",
-            "entry_bg": "#3C3C3C",
-            "entry_fg": "#E0E0E0",
-            "button_bg": "#404040",
-            "button_fg": "#E0E0E0",
-            "frame_bg": "#333333",
-            "label_bg": "#2B2B2B",
-            "text_bg": "#1E1E1E",
-            "text_fg": "#E0E0E0",
-            "highlight": "#0D47A1",
-        }
         self.current_theme = "light"
-        self.theme_colors = self.LIGHT_THEME.copy()
-        self.all_widgets = []
+        self.theme_colors = LIGHT_THEME.copy()
         # 高DPI支持（仅Windows）
         if sys.platform == "win32":
             try:
@@ -95,9 +87,11 @@ class LlamaServerUI:
                     pass
 
         self.root = root
-        self.root.title("llama-server 启动器")
         self.root.geometry("950x920")
         self.root.resizable(True, True)
+        self.root.option_add('*Font', 'TkDefaultFont 9')
+        # 设置窗口标题
+        self.root.title("llama-server")
 
         self.root.protocol("WM_DELETE_WINDOW", self.on_window_close)
         self.root.bind("<Unmap>", self.on_window_minimize)
@@ -376,10 +370,13 @@ class LlamaServerUI:
         frame_buttons = tk.Frame(self.root)
         frame_buttons.pack(fill="x", padx=10, pady=5)
 
-        tk.Button(frame_buttons, text="启动服务器", command=self.start_server, bg="lightgreen", width=15).pack(side="left", padx=5)
-        tk.Button(frame_buttons, text="停止服务器", command=self.stop_server, bg="lightcoral", width=15).pack(side="left", padx=5)
-        # 新增：热更新推理参数按钮
-        tk.Button(frame_buttons, text="更新推理参数", command=self.update_inference_params, bg="lightblue", width=15).pack(side="left", padx=5)
+        # 保存按钮引用以便主题切换时保持状态颜色
+        self.btn_start = tk.Button(frame_buttons, text="启动服务器", command=self.start_server, width=15)
+        self.btn_stop = tk.Button(frame_buttons, text="停止服务器", command=self.stop_server, width=15)
+        self.btn_update = tk.Button(frame_buttons, text="更新推理参数", command=self.update_inference_params, width=15)
+        self.btn_start.pack(side="left", padx=5)
+        self.btn_stop.pack(side="left", padx=5)
+        self.btn_update.pack(side="left", padx=5)
         tk.Button(frame_buttons, text="复制启动命令", command=self.copy_command).pack(side="left", padx=5)
         tk.Button(frame_buttons, text="保存配置", command=self.save_config).pack(side="left", padx=5)
 
@@ -392,6 +389,66 @@ class LlamaServerUI:
 
         # 初始化模式显示
         self.toggle_mode()
+        self.apply_theme()
+        # 初始化按钮状态（服务器未运行）
+        self.set_button_states(is_running=False)
+
+    def toggle_theme(self):
+        if self.current_theme == "light":
+            self.current_theme = "dark"
+            self.theme_colors = DARK_THEME.copy()
+            self.btn_theme.config(text="☀️ 日间模式")
+        else:
+            self.current_theme = "light"
+            self.theme_colors = LIGHT_THEME.copy()
+            self.btn_theme.config(text="🌙 夜间模式")
+        self.apply_theme()
+
+    def apply_theme(self):
+        colors = self.theme_colors
+        self.root.configure(bg=colors["bg"])
+        for widget in self.root.winfo_children():
+            self._apply_theme_to_widget(widget, colors)
+
+    def _apply_theme_to_widget(self, widget, colors):
+        try:
+            widget_class = widget.winfo_class()
+            if widget_class in ("Frame", "Labelframe"):
+                widget.configure(bg=colors["frame_bg"])
+                try:
+                    widget.configure(fg=colors["fg"])
+                except:
+                    pass
+                for child in widget.winfo_children():
+                    self._apply_theme_to_widget(child, colors)
+            elif widget_class == "Label":
+                widget.configure(bg=colors["label_bg"], fg=colors["fg"])
+            elif widget_class == "Entry":
+                widget.configure(bg=colors["entry_bg"], fg=colors["entry_fg"])
+            elif widget_class == "Text":
+                widget.configure(bg=colors["text_bg"], fg=colors["text_fg"])
+            elif widget_class == "Button":
+                # 跳过特殊状态按钮（启动/停止/更新），它们有自己的状态颜色
+                if widget not in [getattr(self, 'btn_start', None), getattr(self, 'btn_stop', None), getattr(self, 'btn_update', None)]:
+                    widget.configure(bg=colors["entry_bg"], fg=colors["fg"], activebackground=colors["frame_bg"], activeforeground=colors["fg"])
+            elif widget_class == "Checkbutton":
+                widget.configure(bg=colors["bg"], fg=colors["fg"], selectcolor=colors["entry_bg"], activebackground=colors["bg"], activeforeground=colors["fg"])
+            elif widget_class == "Radiobutton":
+                if self.current_theme == "dark":
+                    # 夜间模式下设置选中颜色为高亮色
+                    widget.configure(bg=colors["bg"], fg=colors["fg"], selectcolor=colors["highlight"], activebackground=colors["bg"], activeforeground=colors["fg"])
+                else:
+                    # 日间模式使用默认行为
+                    widget.configure(bg=colors["bg"], fg=colors["fg"], activebackground=colors["bg"], activeforeground=colors["fg"])
+            elif widget_class == "Spinbox":
+                widget.configure(bg=colors["entry_bg"], fg=colors["entry_fg"])
+            elif widget_class == "TCombobox":
+                try:
+                    widget.configure(fieldbackground=colors["entry_bg"], foreground=colors["fg"], background=colors["bg"])
+                except:
+                    pass
+        except Exception:
+            pass
 
     def toggle_mode(self):
         """根据所选模式显示/隐藏对应控件"""
@@ -669,9 +726,27 @@ class LlamaServerUI:
             except Exception as e:
                 import traceback
                 self.log(f"启动失败: {e}\n{traceback.format_exc()}\n")
+            else:
+                # 设置按钮状态颜色
+                self.set_button_states(is_running=True)
         finally:
             # 释放锁
             self._start_lock.release()
+
+    def set_button_states(self, is_running):
+        """设置按钮状态颜色，适应主题变化"""
+        colors = self.theme_colors
+        
+        if is_running:
+            # 服务器运行中：启动按钮禁用（灰色），停止按钮红色，更新按钮可用（蓝色）
+            self.btn_start.configure(bg=colors.get("entry_bg", "#444"), fg="#888", state="disabled")
+            self.btn_stop.configure(bg="#e74c3c", fg="white", state="normal")
+            self.btn_update.configure(bg="#3498db", fg="white", state="normal")
+        else:
+            # 服务器未运行：启动按钮绿色，停止按钮禁用（灰色），更新按钮禁用（灰色）
+            self.btn_start.configure(bg="#27ae60", fg="white", state="normal")
+            self.btn_stop.configure(bg=colors.get("entry_bg", "#444"), fg="#888", state="disabled")
+            self.btn_update.configure(bg=colors.get("entry_bg", "#444"), fg="#888", state="disabled")
 
     def wait_server_ready(self):
         """等待服务器启动完成，用于后续API调用"""
@@ -721,6 +796,8 @@ class LlamaServerUI:
             finally:
                 if getattr(self, "process", None) is proc:
                     self.process = None
+                # 设置按钮状态颜色
+                self.set_button_states(is_running=False)
         else:
             self.log("没有正在运行的服务器\n")
 
@@ -1033,7 +1110,8 @@ class LlamaServerUI:
             "no_mmap": True,
             "mlock": True,
             "flash_attn_mode": "auto",
-            "last_gen_config": ""
+            "last_gen_config": "",
+            "theme": "light"
         }
         try:
             if os.path.exists(CONFIG_FILE):
@@ -1067,6 +1145,12 @@ class LlamaServerUI:
         self.mmproj_path.set(self.config.get("mmproj_path", ""))
         self.toggle_mmproj()
         self.gen_config_name.set(self.config.get("last_gen_config", ""))
+        saved_theme = self.config.get("theme", "light")
+        if saved_theme == "dark":
+            self.current_theme = "dark"
+            self.theme_colors = DARK_THEME.copy()
+            self.apply_theme()
+            self.btn_theme.config(text="☀️ 日间模式")
 
     def save_config(self):
         """保存主配置文件"""
@@ -1089,7 +1173,8 @@ class LlamaServerUI:
             "port": self.port.get(),
             "no_mmap": self.no_mmap.get(),
             "mlock": self.mlock.get(),
-            "flash_attn_mode": self.flash_attn_mode.get()
+            "flash_attn_mode": self.flash_attn_mode.get(),
+            "theme": self.current_theme
         })
         try:
             with open(CONFIG_FILE, "w", encoding="utf-8") as f:
@@ -1124,17 +1209,20 @@ class LlamaServerUI:
             self.log("缺少pystray/PIL，禁用托盘功能\n")
             return
         try:
-            # 创建简单的托盘图标（红色圆形）
-            image = Image.new('RGB', (64, 64), color=(255, 0, 0))
-            draw = ImageDraw.Draw(image)
-            draw.ellipse((10, 10, 54, 54), fill=(255, 0, 0))
+            # 创建托盘图标（根据当前主题显示太阳或月亮）
+            image = self.create_tray_icon_image()
+            # 获取当前主题状态文本
+            theme_text = '☀️ 切换到日间模式' if self.current_theme == "dark" else '🌙 切换到夜间模式'
             # 定义托盘菜单
             menu = pystray.Menu(
-                pystray.MenuItem('显示界面', lambda icon, item: self.show_window()),
-                pystray.MenuItem('退出', lambda icon, item: self.quit_app())
+                pystray.MenuItem('显示界面', self.on_tray_show),
+                pystray.MenuItem('最小化窗口', self.on_tray_hide),
+                pystray.MenuItem(theme_text, self.on_tray_toggle_theme),
+                pystray.MenuItem('退出', self.on_tray_quit)
             )
             # 创建托盘图标
-            self.tray_icon = pystray.Icon("llama-server", image, "llama-server Launcher", menu)
+            self.tray_icon = pystray.Icon("llama-server", image, "llama-server", menu)
+            
             # 启动托盘线程
             self.tray_thread = threading.Thread(target=self.tray_icon.run, daemon=True)
             self.tray_thread.start()
@@ -1142,13 +1230,83 @@ class LlamaServerUI:
         except Exception as e:
             self.log(f"创建托盘失败: {e}\n")
 
+    def create_tray_icon_image(self):
+        """创建托盘图标（使用官方 llama PNG 图标）"""
+        png_path = os.path.join(os.path.dirname(__file__), 'llama-icon.png')
+        if os.path.exists(png_path):
+            try:
+                image = Image.open(png_path)
+                # 调整大小到 64x64
+                image = image.resize((64, 64), Image.Resampling.LANCZOS)
+                return image
+            except Exception as e:
+                self.log(f"加载 PNG 图标失败: {e}\n")
+        
+        # 如果 PNG 加载失败，使用默认绘制的 llama 头像
+        image = Image.new('RGB', (64, 64), color=(0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        
+        # 绘制 llama 头部轮廓
+        draw.ellipse((10, 10, 54, 54), fill=(200, 200, 200))
+        
+        # 绘制耳朵
+        draw.ellipse((12, 12, 22, 28), fill=(200, 200, 200))
+        draw.ellipse((42, 12, 52, 28), fill=(200, 200, 200))
+        
+        # 绘制脸部白色区域
+        draw.ellipse((18, 20, 46, 50), fill=(255, 255, 255))
+        
+        # 绘制眼睛
+        draw.ellipse((22, 28, 28, 34), fill=(0, 0, 0))
+        draw.ellipse((36, 28, 42, 34), fill=(0, 0, 0))
+        
+        # 绘制鼻子
+        draw.ellipse((30, 38, 34, 42), fill=(0, 0, 0))
+        
+        # 绘制嘴巴
+        draw.arc((26, 44, 38, 50), 0.2, 3.14-0.2, fill=(150, 100, 100), width=2)
+        
+        return image
+
+    def update_tray_icon(self):
+        """更新托盘图标"""
+        if self.tray_icon:
+            self.tray_icon.icon = self.create_tray_icon_image()
+
+    def on_tray_show(self, icon, item):
+        """托盘菜单 - 显示界面"""
+        self.show_window()
+
+    def on_tray_hide(self, icon, item):
+        """托盘菜单 - 最小化窗口"""
+        self.hide_window()
+
+    def on_tray_toggle_theme(self, icon, item):
+        """托盘菜单 - 切换主题"""
+        self.toggle_theme()
+        # 更新菜单文本
+        theme_text = '☀️ 切换到日间模式' if self.current_theme == "dark" else '🌙 切换到夜间模式'
+        # 重新创建托盘菜单
+        menu = pystray.Menu(
+            pystray.MenuItem('显示界面', self.on_tray_show),
+            pystray.MenuItem('最小化窗口', self.on_tray_hide),
+            pystray.MenuItem(theme_text, self.on_tray_toggle_theme),
+            pystray.MenuItem('退出', self.on_tray_quit)
+        )
+        if self.tray_icon:
+            self.tray_icon.menu = menu
+
+    def on_tray_quit(self, icon, item):
+        """托盘菜单 - 退出程序"""
+        self.quit_app()
+
     def hide_window(self):
         """隐藏窗口到托盘"""
         if self.have_tray:
             self.root.withdraw()
             # 显示托盘提示
             if self.tray_icon:
-                self.tray_icon.notify("Program minimized to tray", "llama-server Launcher")
+                self.tray_icon.notify("Program minimized to tray", "llama-server")
         else:
             # 无托盘时最小化到任务栏
             self.root.iconify()
@@ -1220,7 +1378,7 @@ if __name__ == "__main__":
             except Exception:
                 pass
 
-        root = tk.Tk()
+        root = tk.Tk(className="llama-server")
         app = LlamaServerUI(root)
         root.mainloop()
     except Exception as e:
