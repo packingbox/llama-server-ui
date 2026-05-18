@@ -438,8 +438,8 @@ class LlamaServerUI:
                     # 夜间模式下设置选中颜色为高亮色
                     widget.configure(bg=colors["bg"], fg=colors["fg"], selectcolor=colors["highlight"], activebackground=colors["bg"], activeforeground=colors["fg"])
                 else:
-                    # 日间模式使用默认行为
-                    widget.configure(bg=colors["bg"], fg=colors["fg"], activebackground=colors["bg"], activeforeground=colors["fg"])
+                    # 日间模式重置selectcolor为默认值（空字符串表示使用系统默认）
+                    widget.configure(bg=colors["bg"], fg=colors["fg"], selectcolor="", activebackground=colors["bg"], activeforeground=colors["fg"])
             elif widget_class == "Spinbox":
                 widget.configure(bg=colors["entry_bg"], fg=colors["entry_fg"])
             elif widget_class == "TCombobox":
