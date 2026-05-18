@@ -1,0 +1,10 @@
+{
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 40,
+    "min_p": 0.0,
+    "presence_penalty": 2.0,
+    "repetition_penalty": 1.0,
+    "context": 8192,
+    "chat_template": "{% set chat_template_kwargs = {\"enable_thinking\": False} %}<|im_start|>user<|im_sep|>{prompt}<|im_end|><|im_start|>assistant<|im_sep|>"
+}

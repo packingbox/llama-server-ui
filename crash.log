@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "tkinter/__init__.py", line 1967, in __call__
+  File "llama_server_ui_desktop.py", line 1101, in hide_window
+  File "pystray/_base.py", line 292, in notify
+  File "pystray/_base.py", line 417, in _notify
+NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "llama_server_ui_desktop.py", line 1175, in <module>
+  File "tkinter/__init__.py", line 1504, in mainloop
+  File "tkinter/__init__.py", line 1971, in __call__
+  File "tkinter/__init__.py", line 1687, in _report_exception
+  File "tkinter/__init__.py", line 2421, in report_callback_exception
+BrokenPipeError: [Errno 32] Broken pipe

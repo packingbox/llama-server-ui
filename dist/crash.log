@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "llama_server_ui_desktop.py", line 1107, in <module>
+  File "llama_server_ui_desktop.py", line 89, in __init__
+  File "llama_server_ui_desktop.py", line 282, in create_widgets
+  File "llama_server_ui_desktop.py", line 288, in toggle_mode
+AttributeError: 'LlamaServerUI' object has no attribute 'frame_router'. Did you mean: 'frame_mode'?

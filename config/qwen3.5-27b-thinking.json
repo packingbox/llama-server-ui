@@ -1,0 +1,15 @@
+{
+    "temperature": 0.95,
+    "top_p": 0.95,
+    "top_k": 40,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repeat_penalty": 1.05,
+    "n_ctx": 8192,
+    "chat_template_kwargs": "{\"enable_thinking\": true}",
+    "jinja": false,
+    "n_predict": 2048,
+    "cache_type_k": "q4_0",
+    "cache_type_v": "q4_0",
+    "custom_args": "--reasoning-format deepseek  --reasoning-budget 256"
+}

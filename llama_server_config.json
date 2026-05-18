@@ -1,0 +1,22 @@
+{
+    "server_path": "/home/macro/Downloads/llama-b9106-bin-ubuntu-vulkan-x64/llama-b9106/llama-server",
+    "mode": "single",
+    "model_path": "/home/macro/.lmstudio/models/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF/Qwen3.6-35B-A3B-uncensored-heretic-Q4_K_M.gguf",
+    "mmproj_enabled": false,
+    "mmproj_path": "/media/macro/46A2376AE7CD9F10/Users/macro/.lmstudio/models/lmstudio-community/Qwen3.6-27B-GGUF/mmproj-Qwen3.6-27B-BF16.gguf",
+    "model_folder": "",
+    "models_max": 4,
+    "no_autoload": false,
+    "ngl": 99,
+    "threads": 10,
+    "np": 1,
+    "batch": 2048,
+    "ubatch": 2048,
+    "cache_ram": 2048,
+    "host": "0.0.0.0",
+    "port": 8080,
+    "no_mmap": true,
+    "mlock": true,
+    "flash_attn_mode": "auto",
+    "last_gen_config": "qwen3.6-chat"
+}
