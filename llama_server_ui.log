@@ -6465,3 +6465,692 @@
 2026-05-18 10:57:48,068 INFO: 没有正在运行的服务器
 2026-05-18 10:57:48,803 INFO: 没有正在运行的服务器
 2026-05-18 10:57:49,923 INFO: 没有正在运行的服务器
+2026-05-18 11:01:07,348 INFO: 启动命令: /home/macro/Downloads/llama-b9159-bin-ubuntu-rocm-7.2-x64/llama-b9159/llama-server -m /home/macro/.lmstudio/models/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf -ngl 99 -t 10 -np 1 -b 512 -ub 512 --cache-ram 2048 --host 0.0.0.0 --port 8080 --no-mmap --mlock --flash-attn auto --temp 1.00 --top-p 1.00 --top-k 40 --presence-penalty 2.00 --repeat-penalty 1.00 --ctx-size 16384 --chat-template-kwargs {"enable_thinking": false} --jinja --n-predict 4096 --cache-type-k q4_0 --cache-type-v q4_0
+2026-05-18 11:01:07,352 INFO: 服务器已启动，等待日志...
+2026-05-18 11:01:07,577 INFO: 0.00.221.765 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+2026-05-18 11:01:07,577 INFO: 0.00.221.852 I log_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+2026-05-18 11:01:07,579 INFO: 0.00.221.853 I device_info:
+2026-05-18 11:01:07,579 INFO: 0.00.221.905 I   - ROCm0   : AMD Radeon Graphics (25600 MiB, 26433 MiB free)
+2026-05-18 11:01:07,580 INFO: 0.00.221.907 I   - CPU     : AMD Ryzen AI 9 H 365 w/ Radeon 880M (31200 MiB, 31200 MiB free)
+2026-05-18 11:01:07,580 INFO: 0.00.221.930 I system_info: n_threads = 10 (n_threads_batch = 10) / 20 | ROCm : NO_VMM = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |
+2026-05-18 11:01:07,580 INFO: 0.00.222.068 I srv          init: running without SSL
+2026-05-18 11:01:07,581 INFO: 0.00.222.087 I srv          init: using 19 threads for HTTP server
+2026-05-18 11:01:07,581 INFO: 0.00.222.144 I srv         start: binding port with default address family
+2026-05-18 11:01:07,581 INFO: 0.00.223.283 I srv          main: loading model
+2026-05-18 11:01:07,582 INFO: 0.00.223.286 I srv    load_model: loading model '/home/macro/.lmstudio/models/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf'
+2026-05-18 11:01:07,582 INFO: 0.00.223.307 I common_init_result: fitting params to device memory ...
+2026-05-18 11:01:07,582 INFO: 0.00.223.307 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+2026-05-18 11:01:09,354 INFO: 服务器就绪，可使用「更新推理参数」功能
+2026-05-18 11:01:23,552 INFO: 0.16.184.745 W llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+2026-05-18 11:01:23,662 INFO: 0.16.307.397 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+2026-05-18 11:01:24,072 INFO: 0.16.715.944 I srv    load_model: initializing slots, n_slots = 1
+2026-05-18 11:01:24,380 INFO: 0.17.024.276 W srv    load_model: speculative decoding will use checkpoints
+2026-05-18 11:01:24,381 INFO: 0.17.024.692 W common_speculative_init: no implementations specified for speculative decoding
+2026-05-18 11:01:24,383 INFO: 0.17.024.695 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+2026-05-18 11:01:24,384 INFO: 0.17.024.733 I srv    load_model: prompt cache is enabled, size limit: 2048 MiB
+2026-05-18 11:01:24,385 INFO: 0.17.024.733 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+2026-05-18 11:01:24,386 INFO: 0.17.024.734 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+2026-05-18 11:01:24,387 INFO: 0.17.025.427 W srv          init: --cache-idle-slots requires --kv-unified, disabling
+2026-05-18 11:01:24,397 INFO: 0.17.042.472 I init: chat template, example_format: '<|im_start|>system
+2026-05-18 11:01:24,398 INFO: You are a helpful assistant<|im_end|>
+2026-05-18 11:01:24,399 INFO: <|im_start|>user
+2026-05-18 11:01:24,399 INFO: Hello<|im_end|>
+2026-05-18 11:01:24,401 INFO: <|im_start|>assistant
+2026-05-18 11:01:24,401 INFO: Hi there<|im_end|>
+2026-05-18 11:01:24,402 INFO: <|im_start|>user
+2026-05-18 11:01:24,403 INFO: How are you?<|im_end|>
+2026-05-18 11:01:24,404 INFO: <|im_start|>assistant
+2026-05-18 11:01:24,404 INFO: <think>
+2026-05-18 11:01:24,405 INFO: 
+2026-05-18 11:01:24,405 INFO: </think>
+2026-05-18 11:01:24,406 INFO: 
+2026-05-18 11:01:24,407 INFO: '
+2026-05-18 11:01:24,407 INFO: 0.17.049.940 I srv          init: init: chat template, thinking = 1
+2026-05-18 11:01:24,407 INFO: 0.17.050.145 I srv          main: model loaded
+2026-05-18 11:01:24,408 INFO: 0.17.050.150 I srv          main: server is listening on http://0.0.0.0:8080
+2026-05-18 11:01:24,409 INFO: 0.17.050.155 I srv  update_slots: all slots are idle
+2026-05-18 11:08:32,334 INFO: 发送终止信号，等待进程退出...
+2026-05-18 11:08:32,902 INFO: 服务器已停止
+2026-05-18 11:08:32,906 INFO: 7.24.972.173 I srv    operator(): operator(): cleaning up before exit...
+2026-05-18 11:08:32,910 INFO: 进程已退出，返回码: 0
+2026-05-18 11:47:10,600 INFO: 没有正在运行的服务器
+2026-05-18 11:48:37,001 INFO: 选择服务器可执行文件: /home/macro/Downloads/llama-b9204-bin-ubuntu-rocm-7.2-x64/llama-b9204/llama-server
+2026-05-18 11:49:10,536 INFO: 启动命令: /home/macro/Downloads/llama-b9204-bin-ubuntu-rocm-7.2-x64/llama-b9204/llama-server -m /home/macro/.lmstudio/models/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf -ngl 99 -t 10 -np 1 -b 512 -ub 512 --cache-ram 2048 --host 0.0.0.0 --port 8080 --no-mmap --mlock --flash-attn auto --temp 1.00 --top-p 1.00 --top-k 40 --presence-penalty 2.00 --repeat-penalty 1.00 --ctx-size 16384 --chat-template-kwargs {"enable_thinking": false} --jinja --n-predict 4096 --cache-type-k q4_0 --cache-type-v q4_0
+2026-05-18 11:49:10,538 INFO: 服务器已启动，等待日志...
+2026-05-18 11:49:10,822 INFO: 0.00.279.610 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+2026-05-18 11:49:10,823 INFO: 0.00.279.687 I log_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+2026-05-18 11:49:10,823 INFO: 0.00.279.687 I device_info:
+2026-05-18 11:49:10,823 INFO: 0.00.279.736 I   - ROCm0   : AMD Radeon Graphics (25600 MiB, 25509 MiB free)
+2026-05-18 11:49:10,824 INFO: 0.00.279.738 I   - CPU     : AMD Ryzen AI 9 H 365 w/ Radeon 880M (31200 MiB, 31200 MiB free)
+2026-05-18 11:49:10,824 INFO: 0.00.279.760 I system_info: n_threads = 10 (n_threads_batch = 10) / 20 | ROCm : NO_VMM = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |
+2026-05-18 11:49:10,825 INFO: 0.00.279.771 I srv          init: running without SSL
+2026-05-18 11:49:10,825 INFO: 0.00.279.784 I srv          init: using 19 threads for HTTP server
+2026-05-18 11:49:10,825 INFO: 0.00.279.839 I srv         start: binding port with default address family
+2026-05-18 11:49:10,825 INFO: 0.00.280.970 I srv          main: loading model
+2026-05-18 11:49:10,826 INFO: 0.00.280.973 I srv    load_model: loading model '/home/macro/.lmstudio/models/HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf'
+2026-05-18 11:49:10,826 INFO: 0.00.280.994 I common_init_result: fitting params to device memory ...
+2026-05-18 11:49:10,826 INFO: 0.00.280.996 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+2026-05-18 11:49:12,540 INFO: 服务器就绪，可使用「更新推理参数」功能
+2026-05-18 11:49:25,935 INFO: 0.15.382.174 W llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+2026-05-18 11:49:26,052 INFO: 0.15.510.623 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+2026-05-18 11:49:26,399 INFO: 0.15.856.635 I srv    load_model: initializing slots, n_slots = 1
+2026-05-18 11:49:26,701 INFO: 0.16.159.215 W srv    load_model: speculative decoding will use checkpoints
+2026-05-18 11:49:26,720 INFO: 0.16.178.218 W common_speculative_init: no implementations specified for speculative decoding
+2026-05-18 11:49:26,721 INFO: 0.16.178.223 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+2026-05-18 11:49:26,722 INFO: 0.16.178.271 I srv    load_model: prompt cache is enabled, size limit: 2048 MiB
+2026-05-18 11:49:26,722 INFO: 0.16.178.273 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+2026-05-18 11:49:26,722 INFO: 0.16.178.273 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+2026-05-18 11:49:26,724 INFO: 0.16.178.960 W srv          init: --cache-idle-slots requires --kv-unified, disabling
+2026-05-18 11:49:26,734 INFO: 0.16.191.969 I init: chat template, example_format: '<|im_start|>system
+2026-05-18 11:49:26,734 INFO: You are a helpful assistant<|im_end|>
+2026-05-18 11:49:26,734 INFO: <|im_start|>user
+2026-05-18 11:49:26,735 INFO: Hello<|im_end|>
+2026-05-18 11:49:26,735 INFO: <|im_start|>assistant
+2026-05-18 11:49:26,736 INFO: Hi there<|im_end|>
+2026-05-18 11:49:26,736 INFO: <|im_start|>user
+2026-05-18 11:49:26,736 INFO: How are you?<|im_end|>
+2026-05-18 11:49:26,736 INFO: <|im_start|>assistant
+2026-05-18 11:49:26,737 INFO: <think>
+2026-05-18 11:49:26,737 INFO: 
+2026-05-18 11:49:26,737 INFO: </think>
+2026-05-18 11:49:26,738 INFO: 
+2026-05-18 11:49:26,738 INFO: '
+2026-05-18 11:49:26,741 INFO: 0.16.199.379 I srv          init: init: chat template, thinking = 1
+2026-05-18 11:49:26,741 INFO: 0.16.199.464 I srv          main: model loaded
+2026-05-18 11:49:26,742 INFO: 0.16.199.466 I srv          main: server is listening on http://0.0.0.0:8080
+2026-05-18 11:49:26,742 INFO: 0.16.199.469 I srv  update_slots: all slots are idle
+2026-05-18 11:49:58,362 INFO: 0.47.820.034 I srv  params_from_: Chat format: peg-native
+2026-05-18 11:49:58,365 INFO: 0.47.822.787 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+2026-05-18 11:49:58,365 INFO: 0.47.822.793 I srv  get_availabl: updating prompt cache
+2026-05-18 11:49:58,365 INFO: 0.47.822.796 I srv          load:  - looking for better prompt, base f_keep = -1.000, sim = 0.000
+2026-05-18 11:49:58,365 INFO: 0.47.822.799 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 2048.000 MiB, 16384 tokens, 2147483648 est)
+2026-05-18 11:49:58,366 INFO: 0.47.822.800 I srv  get_availabl: prompt cache update took 0.01 ms
+2026-05-18 11:49:58,366 INFO: 0.47.822.847 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+2026-05-18 11:49:59,495 INFO: 0.48.917.452 I slot print_timing: id  0 | task 0 |
+2026-05-18 11:49:59,496 INFO: prompt eval time =     806.84 ms /    20 tokens (   40.34 ms per token,    24.79 tokens per second)
+2026-05-18 11:49:59,497 INFO: eval time =     287.74 ms /     2 tokens (  143.87 ms per token,     6.95 tokens per second)
+2026-05-18 11:49:59,497 INFO: total time =    1094.58 ms /    22 tokens
+2026-05-18 11:49:59,498 INFO: 0.48.952.482 I slot      release: id  0 | task 0 | stop processing: n_tokens = 21, truncated = 0
+2026-05-18 11:49:59,498 INFO: 0.48.952.504 I srv  update_slots: all slots are idle
+2026-05-18 11:53:58,311 INFO: 4.47.769.251 I srv  params_from_: Chat format: peg-native
+2026-05-18 11:53:58,312 INFO: 4.47.769.409 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 4624113014
+2026-05-18 11:53:58,312 INFO: 4.47.769.411 I srv  get_availabl: updating prompt cache
+2026-05-18 11:53:58,313 INFO: 4.47.769.442 W srv   prompt_save:  - saving prompt with length 21, total state size = 149.996 MiB (draft: 0.000 MiB)
+2026-05-18 11:53:58,346 INFO: 4.47.804.505 I srv          load:  - looking for better prompt, base f_keep = 0.048, sim = 0.001
+2026-05-18 11:53:58,347 INFO: 4.47.804.511 I srv        update:  - cache state: 1 prompts, 149.996 MiB (limits: 2048.000 MiB, 16384 tokens, 16384 est)
+2026-05-18 11:53:58,348 INFO: 4.47.804.512 I srv        update:    - prompt 0x64104c80b7e0:      21 tokens, checkpoints:  0,   149.996 MiB
+2026-05-18 11:53:58,348 INFO: 4.47.804.528 I srv  get_availabl: prompt cache update took 35.10 ms
+2026-05-18 11:53:58,348 INFO: 4.47.804.630 I slot launch_slot_: id  0 | task 4 | processing task, is_child = 0
+2026-05-18 11:53:58,349 INFO: 4.47.804.641 W slot update_slots: id  0 | task 4 | n_past = 1, slot.prompt.tokens.size() = 21, seq_id = 0, pos_min = 20, n_swa = 0
+2026-05-18 11:53:58,349 INFO: 4.47.804.642 W slot update_slots: id  0 | task 4 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-05-18 11:54:02,657 INFO: 4.52.115.554 I slot create_check: id  0 | task 4 | created context checkpoint 1 of 32 (pos_min = 335, pos_max = 335, n_tokens = 336, size = 149.626 MiB)
+2026-05-18 11:54:02,694 INFO: 4.52.123.313 I slot print_timing: id  0 | task 4 | prompt processing, n_tokens =    844, progress = 1.00, t =   4.32 s / 195.43 tokens per second
+2026-05-18 11:54:09,709 INFO: 4.59.167.495 I slot create_check: id  0 | task 4 | created context checkpoint 2 of 32 (pos_min = 843, pos_max = 843, n_tokens = 844, size = 149.626 MiB)
+2026-05-18 11:54:36,497 INFO: 5.25.954.820 I slot print_timing: id  0 | task 4 | n_decoded =    100, tg =   3.79 t/s
+2026-05-18 11:54:39,647 INFO: 5.29.069.745 I slot print_timing: id  0 | task 4 | n_decoded =    112, tg =   3.80 t/s
+2026-05-18 11:54:42,724 INFO: 5.32.181.821 I slot print_timing: id  0 | task 4 | n_decoded =    124, tg =   3.80 t/s
+2026-05-18 11:54:45,871 INFO: 5.35.329.225 I slot print_timing: id  0 | task 4 | n_decoded =    136, tg =   3.80 t/s
+2026-05-18 11:54:49,054 INFO: 5.38.512.116 I slot print_timing: id  0 | task 4 | n_decoded =    148, tg =   3.80 t/s
+2026-05-18 11:54:52,279 INFO: 5.41.737.715 I slot print_timing: id  0 | task 4 | n_decoded =    160, tg =   3.79 t/s
+2026-05-18 11:54:55,463 INFO: 5.44.921.584 I slot print_timing: id  0 | task 4 | n_decoded =    172, tg =   3.79 t/s
+2026-05-18 11:54:58,667 INFO: 5.48.124.979 I slot print_timing: id  0 | task 4 | n_decoded =    184, tg =   3.79 t/s
+2026-05-18 11:55:01,871 INFO: 5.51.329.069 I slot print_timing: id  0 | task 4 | n_decoded =    196, tg =   3.79 t/s
+2026-05-18 11:55:05,004 INFO: 5.54.461.989 I slot print_timing: id  0 | task 4 | n_decoded =    208, tg =   3.79 t/s
+2026-05-18 11:55:08,210 INFO: 5.57.667.948 I slot print_timing: id  0 | task 4 | n_decoded =    220, tg =   3.79 t/s
+2026-05-18 11:55:11,410 INFO: 6.00.867.384 I slot print_timing: id  0 | task 4 | n_decoded =    232, tg =   3.79 t/s
+2026-05-18 11:55:14,539 INFO: 6.03.996.395 I slot print_timing: id  0 | task 4 | n_decoded =    244, tg =   3.79 t/s
+2026-05-18 11:55:17,698 INFO: 6.07.156.282 I slot print_timing: id  0 | task 4 | n_decoded =    256, tg =   3.79 t/s
+2026-05-18 11:55:20,897 INFO: 6.10.354.824 I slot print_timing: id  0 | task 4 | n_decoded =    268, tg =   3.79 t/s
+2026-05-18 11:55:24,030 INFO: 6.13.487.934 I slot print_timing: id  0 | task 4 | n_decoded =    280, tg =   3.79 t/s
+2026-05-18 11:55:27,115 INFO: 6.16.572.908 I slot print_timing: id  0 | task 4 | n_decoded =    292, tg =   3.79 t/s
+2026-05-18 11:55:30,289 INFO: 6.19.747.567 I slot print_timing: id  0 | task 4 | n_decoded =    304, tg =   3.79 t/s
+2026-05-18 11:55:33,469 INFO: 6.22.926.697 I slot print_timing: id  0 | task 4 | n_decoded =    316, tg =   3.79 t/s
+2026-05-18 11:55:36,598 INFO: 6.26.056.423 I slot print_timing: id  0 | task 4 | n_decoded =    328, tg =   3.79 t/s
+2026-05-18 11:55:39,726 INFO: 6.29.184.776 I slot print_timing: id  0 | task 4 | n_decoded =    340, tg =   3.79 t/s
+2026-05-18 11:55:42,965 INFO: 6.32.423.152 I slot print_timing: id  0 | task 4 | n_decoded =    352, tg =   3.79 t/s
+2026-05-18 11:55:46,108 INFO: 6.35.530.186 I slot print_timing: id  0 | task 4 | n_decoded =    364, tg =   3.79 t/s
+2026-05-18 11:55:49,198 INFO: 6.38.655.059 I slot print_timing: id  0 | task 4 | n_decoded =    376, tg =   3.80 t/s
+2026-05-18 11:55:52,314 INFO: 6.41.771.628 I slot print_timing: id  0 | task 4 | n_decoded =    388, tg =   3.80 t/s
+2026-05-18 11:55:55,405 INFO: 6.44.862.945 I slot print_timing: id  0 | task 4 | n_decoded =    400, tg =   3.80 t/s
+2026-05-18 11:55:58,496 INFO: 6.47.954.640 I slot print_timing: id  0 | task 4 | n_decoded =    412, tg =   3.80 t/s
+2026-05-18 11:56:01,622 INFO: 6.51.079.928 I slot print_timing: id  0 | task 4 | n_decoded =    424, tg =   3.80 t/s
+2026-05-18 11:56:04,719 INFO: 6.54.177.675 I slot print_timing: id  0 | task 4 | n_decoded =    436, tg =   3.80 t/s
+2026-05-18 11:56:07,972 INFO: 6.57.430.037 I slot print_timing: id  0 | task 4 | n_decoded =    448, tg =   3.80 t/s
+2026-05-18 11:56:11,074 INFO: 7.00.531.660 I slot print_timing: id  0 | task 4 | n_decoded =    460, tg =   3.80 t/s
+2026-05-18 11:56:14,270 INFO: 7.03.727.999 I slot print_timing: id  0 | task 4 | n_decoded =    472, tg =   3.80 t/s
+2026-05-18 11:56:17,418 INFO: 7.06.876.253 I slot print_timing: id  0 | task 4 | n_decoded =    484, tg =   3.80 t/s
+2026-05-18 11:56:20,635 INFO: 7.10.092.681 I slot print_timing: id  0 | task 4 | n_decoded =    496, tg =   3.80 t/s
+2026-05-18 11:56:23,801 INFO: 7.13.258.398 I slot print_timing: id  0 | task 4 | n_decoded =    508, tg =   3.80 t/s
+2026-05-18 11:56:26,873 INFO: 7.16.330.354 I slot print_timing: id  0 | task 4 | n_decoded =    520, tg =   3.80 t/s
+2026-05-18 11:56:30,024 INFO: 7.19.482.533 I slot print_timing: id  0 | task 4 | n_decoded =    532, tg =   3.80 t/s
+2026-05-18 11:56:33,250 INFO: 7.22.708.145 I slot print_timing: id  0 | task 4 | n_decoded =    544, tg =   3.80 t/s
+2026-05-18 11:56:36,423 INFO: 7.25.880.615 I slot print_timing: id  0 | task 4 | n_decoded =    556, tg =   3.80 t/s
+2026-05-18 11:56:39,418 INFO: 7.28.875.763 I slot print_timing: id  0 | task 4 | n_decoded =    567, tg =   3.80 t/s
+2026-05-18 11:56:42,555 INFO: 7.32.013.055 I slot print_timing: id  0 | task 4 | n_decoded =    579, tg =   3.80 t/s
+2026-05-18 11:56:45,651 INFO: 7.35.109.427 I slot print_timing: id  0 | task 4 | n_decoded =    591, tg =   3.80 t/s
+2026-05-18 11:56:48,739 INFO: 7.38.196.911 I slot print_timing: id  0 | task 4 | n_decoded =    603, tg =   3.80 t/s
+2026-05-18 11:56:51,792 INFO: 7.41.250.381 I slot print_timing: id  0 | task 4 | n_decoded =    615, tg =   3.80 t/s
+2026-05-18 11:56:54,852 INFO: 7.44.309.908 I slot print_timing: id  0 | task 4 | n_decoded =    627, tg =   3.81 t/s
+2026-05-18 11:56:57,904 INFO: 7.47.362.297 I slot print_timing: id  0 | task 4 | n_decoded =    639, tg =   3.81 t/s
+2026-05-18 11:57:01,039 INFO: 7.50.497.342 I slot print_timing: id  0 | task 4 | n_decoded =    651, tg =   3.81 t/s
+2026-05-18 11:57:04,130 INFO: 7.53.588.674 I slot print_timing: id  0 | task 4 | n_decoded =    663, tg =   3.81 t/s
+2026-05-18 11:57:07,273 INFO: 7.56.730.880 I slot print_timing: id  0 | task 4 | n_decoded =    675, tg =   3.81 t/s
+2026-05-18 11:57:10,365 INFO: 7.59.823.233 I slot print_timing: id  0 | task 4 | n_decoded =    687, tg =   3.81 t/s
+2026-05-18 11:57:13,452 INFO: 8.02.910.460 I slot print_timing: id  0 | task 4 | n_decoded =    699, tg =   3.81 t/s
+2026-05-18 11:57:16,653 INFO: 8.06.111.695 I slot print_timing: id  0 | task 4 | n_decoded =    711, tg =   3.81 t/s
+2026-05-18 11:57:19,720 INFO: 8.09.178.361 I slot print_timing: id  0 | task 4 | n_decoded =    722, tg =   3.81 t/s
+2026-05-18 11:57:22,922 INFO: 8.12.380.545 I slot print_timing: id  0 | task 4 | n_decoded =    734, tg =   3.81 t/s
+2026-05-18 11:57:26,042 INFO: 8.15.500.337 I slot print_timing: id  0 | task 4 | n_decoded =    746, tg =   3.81 t/s
+2026-05-18 11:57:29,065 INFO: 8.18.523.000 I slot print_timing: id  0 | task 4 | n_decoded =    757, tg =   3.80 t/s
+2026-05-18 11:57:32,294 INFO: 8.21.751.569 I slot print_timing: id  0 | task 4 | n_decoded =    769, tg =   3.80 t/s
+2026-05-18 11:57:35,516 INFO: 8.24.974.178 I slot print_timing: id  0 | task 4 | n_decoded =    781, tg =   3.80 t/s
+2026-05-18 11:57:38,530 INFO: 8.27.988.192 I slot print_timing: id  0 | task 4 | n_decoded =    792, tg =   3.80 t/s
+2026-05-18 11:57:41,651 INFO: 8.31.109.032 I slot print_timing: id  0 | task 4 | n_decoded =    804, tg =   3.80 t/s
+2026-05-18 11:57:44,811 INFO: 8.34.269.014 I slot print_timing: id  0 | task 4 | n_decoded =    816, tg =   3.80 t/s
+2026-05-18 11:57:48,092 INFO: 8.37.549.541 I slot print_timing: id  0 | task 4 | n_decoded =    828, tg =   3.80 t/s
+2026-05-18 11:57:51,251 INFO: 8.40.709.395 I slot print_timing: id  0 | task 4 | n_decoded =    840, tg =   3.80 t/s
+2026-05-18 11:57:54,381 INFO: 8.43.839.441 I slot print_timing: id  0 | task 4 | n_decoded =    852, tg =   3.80 t/s
+2026-05-18 11:57:57,503 INFO: 8.46.961.513 I slot print_timing: id  0 | task 4 | n_decoded =    864, tg =   3.80 t/s
+2026-05-18 11:58:00,667 INFO: 8.50.125.415 I slot print_timing: id  0 | task 4 | n_decoded =    876, tg =   3.80 t/s
+2026-05-18 11:58:03,870 INFO: 8.53.328.010 I slot print_timing: id  0 | task 4 | n_decoded =    888, tg =   3.80 t/s
+2026-05-18 11:58:07,041 INFO: 8.56.499.274 I slot print_timing: id  0 | task 4 | n_decoded =    900, tg =   3.80 t/s
+2026-05-18 11:58:10,164 INFO: 8.59.621.756 I slot print_timing: id  0 | task 4 | n_decoded =    912, tg =   3.80 t/s
+2026-05-18 11:58:13,283 INFO: 9.02.741.463 I slot print_timing: id  0 | task 4 | n_decoded =    924, tg =   3.80 t/s
+2026-05-18 11:58:16,445 INFO: 9.05.903.718 I slot print_timing: id  0 | task 4 | n_decoded =    936, tg =   3.80 t/s
+2026-05-18 11:58:19,575 INFO: 9.09.033.480 I slot print_timing: id  0 | task 4 | n_decoded =    948, tg =   3.80 t/s
+2026-05-18 11:58:22,673 INFO: 9.12.130.981 I slot print_timing: id  0 | task 4 | n_decoded =    960, tg =   3.80 t/s
+2026-05-18 11:58:25,808 INFO: 9.15.266.018 I slot print_timing: id  0 | task 4 | n_decoded =    972, tg =   3.80 t/s
+2026-05-18 11:58:29,023 INFO: 9.18.481.018 I slot print_timing: id  0 | task 4 | n_decoded =    984, tg =   3.80 t/s
+2026-05-18 11:58:32,269 INFO: 9.21.727.491 I slot print_timing: id  0 | task 4 | n_decoded =    996, tg =   3.80 t/s
+2026-05-18 11:58:35,411 INFO: 9.24.869.087 I slot print_timing: id  0 | task 4 | n_decoded =   1008, tg =   3.80 t/s
+2026-05-18 11:58:38,549 INFO: 9.28.007.679 I slot print_timing: id  0 | task 4 | n_decoded =   1020, tg =   3.80 t/s
+2026-05-18 11:58:41,721 INFO: 9.31.179.337 I slot print_timing: id  0 | task 4 | n_decoded =   1032, tg =   3.80 t/s
+2026-05-18 11:58:44,976 INFO: 9.34.433.488 I slot print_timing: id  0 | task 4 | n_decoded =   1044, tg =   3.80 t/s
+2026-05-18 11:58:48,079 INFO: 9.37.537.064 I slot print_timing: id  0 | task 4 | n_decoded =   1056, tg =   3.80 t/s
+2026-05-18 11:58:51,265 INFO: 9.40.723.174 I slot print_timing: id  0 | task 4 | n_decoded =   1068, tg =   3.80 t/s
+2026-05-18 11:58:54,485 INFO: 9.43.943.735 I slot print_timing: id  0 | task 4 | n_decoded =   1080, tg =   3.80 t/s
+2026-05-18 11:58:57,619 INFO: 9.47.077.438 I slot print_timing: id  0 | task 4 | n_decoded =   1092, tg =   3.80 t/s
+2026-05-18 11:59:00,758 INFO: 9.50.215.068 I slot print_timing: id  0 | task 4 | n_decoded =   1104, tg =   3.80 t/s
+2026-05-18 11:59:03,852 INFO: 9.53.310.109 I slot print_timing: id  0 | task 4 | n_decoded =   1116, tg =   3.80 t/s
+2026-05-18 11:59:06,992 INFO: 9.56.449.882 I slot print_timing: id  0 | task 4 | n_decoded =   1128, tg =   3.80 t/s
+2026-05-18 11:59:10,171 INFO: 9.59.629.292 I slot print_timing: id  0 | task 4 | n_decoded =   1140, tg =   3.80 t/s
+2026-05-18 11:59:13,394 INFO: 10.02.852.729 I slot print_timing: id  0 | task 4 | n_decoded =   1152, tg =   3.80 t/s
+2026-05-18 11:59:16,499 INFO: 10.05.957.352 I slot print_timing: id  0 | task 4 | n_decoded =   1164, tg =   3.80 t/s
+2026-05-18 11:59:19,640 INFO: 10.09.098.042 I slot print_timing: id  0 | task 4 | n_decoded =   1176, tg =   3.80 t/s
+2026-05-18 11:59:22,740 INFO: 10.12.197.323 I slot print_timing: id  0 | task 4 | n_decoded =   1188, tg =   3.80 t/s
+2026-05-18 11:59:25,837 INFO: 10.15.294.414 I slot print_timing: id  0 | task 4 | n_decoded =   1200, tg =   3.80 t/s
+2026-05-18 11:59:29,092 INFO: 10.18.549.487 I slot print_timing: id  0 | task 4 | n_decoded =   1212, tg =   3.80 t/s
+2026-05-18 11:59:32,218 INFO: 10.21.675.485 I slot print_timing: id  0 | task 4 | n_decoded =   1224, tg =   3.80 t/s
+2026-05-18 11:59:35,340 INFO: 10.24.797.974 I slot print_timing: id  0 | task 4 | n_decoded =   1236, tg =   3.80 t/s
+2026-05-18 11:59:38,510 INFO: 10.27.968.271 I slot print_timing: id  0 | task 4 | n_decoded =   1248, tg =   3.80 t/s
+2026-05-18 11:59:41,676 INFO: 10.31.133.950 I slot print_timing: id  0 | task 4 | n_decoded =   1260, tg =   3.80 t/s
+2026-05-18 11:59:44,880 INFO: 10.34.338.081 I slot print_timing: id  0 | task 4 | n_decoded =   1272, tg =   3.80 t/s
+2026-05-18 11:59:48,044 INFO: 10.37.501.768 I slot print_timing: id  0 | task 4 | n_decoded =   1284, tg =   3.80 t/s
+2026-05-18 11:59:51,250 INFO: 10.40.708.217 I slot print_timing: id  0 | task 4 | n_decoded =   1296, tg =   3.80 t/s
+2026-05-18 11:59:54,417 INFO: 10.43.874.940 I slot print_timing: id  0 | task 4 | n_decoded =   1308, tg =   3.80 t/s
+2026-05-18 11:59:57,587 INFO: 10.47.044.834 I slot print_timing: id  0 | task 4 | n_decoded =   1320, tg =   3.80 t/s
+2026-05-18 12:00:00,712 INFO: 10.50.170.340 I slot print_timing: id  0 | task 4 | n_decoded =   1332, tg =   3.80 t/s
+2026-05-18 12:00:03,960 INFO: 10.53.417.809 I slot print_timing: id  0 | task 4 | n_decoded =   1344, tg =   3.80 t/s
+2026-05-18 12:00:07,124 INFO: 10.56.582.434 I slot print_timing: id  0 | task 4 | n_decoded =   1356, tg =   3.80 t/s
+2026-05-18 12:00:10,253 INFO: 10.59.710.782 I slot print_timing: id  0 | task 4 | n_decoded =   1368, tg =   3.80 t/s
+2026-05-18 12:00:13,415 INFO: 11.02.872.821 I slot print_timing: id  0 | task 4 | n_decoded =   1380, tg =   3.80 t/s
+2026-05-18 12:00:16,543 INFO: 11.06.001.209 I slot print_timing: id  0 | task 4 | n_decoded =   1392, tg =   3.80 t/s
+2026-05-18 12:00:19,709 INFO: 11.09.167.612 I slot print_timing: id  0 | task 4 | n_decoded =   1404, tg =   3.80 t/s
+2026-05-18 12:00:22,882 INFO: 11.12.340.469 I slot print_timing: id  0 | task 4 | n_decoded =   1416, tg =   3.80 t/s
+2026-05-18 12:00:26,128 INFO: 11.15.586.100 I slot print_timing: id  0 | task 4 | n_decoded =   1428, tg =   3.80 t/s
+2026-05-18 12:00:29,312 INFO: 11.18.770.448 I slot print_timing: id  0 | task 4 | n_decoded =   1440, tg =   3.80 t/s
+2026-05-18 12:00:32,500 INFO: 11.21.958.143 I slot print_timing: id  0 | task 4 | n_decoded =   1452, tg =   3.80 t/s
+2026-05-18 12:00:35,717 INFO: 11.25.175.401 I slot print_timing: id  0 | task 4 | n_decoded =   1464, tg =   3.80 t/s
+2026-05-18 12:00:38,861 INFO: 11.28.319.757 I slot print_timing: id  0 | task 4 | n_decoded =   1476, tg =   3.80 t/s
+2026-05-18 12:00:42,037 INFO: 11.31.495.213 I slot print_timing: id  0 | task 4 | n_decoded =   1488, tg =   3.80 t/s
+2026-05-18 12:00:45,204 INFO: 11.34.662.568 I slot print_timing: id  0 | task 4 | n_decoded =   1500, tg =   3.80 t/s
+2026-05-18 12:00:48,374 INFO: 11.37.832.514 I slot print_timing: id  0 | task 4 | n_decoded =   1512, tg =   3.80 t/s
+2026-05-18 12:00:51,506 INFO: 11.40.964.607 I slot print_timing: id  0 | task 4 | n_decoded =   1524, tg =   3.80 t/s
+2026-05-18 12:00:54,678 INFO: 11.44.135.713 I slot print_timing: id  0 | task 4 | n_decoded =   1536, tg =   3.80 t/s
+2026-05-18 12:00:56,591 INFO: 11.46.049.547 I slot print_timing: id  0 | task 4 |
+2026-05-18 12:00:56,592 INFO: prompt eval time =   11762.96 ms /   848 tokens (   13.87 ms per token,    72.09 tokens per second)
+2026-05-18 12:00:56,592 INFO: eval time =  406481.91 ms /  1543 tokens (  263.44 ms per token,     3.80 tokens per second)
+2026-05-18 12:00:56,593 INFO: total time =  418244.87 ms /  2391 tokens
+2026-05-18 12:00:56,629 INFO: 11.46.086.781 I slot      release: id  0 | task 4 | stop processing: n_tokens = 2390, truncated = 0
+2026-05-18 12:00:56,630 INFO: 11.46.086.820 I srv  update_slots: all slots are idle
+2026-05-18 12:03:55,274 INFO: 发送终止信号，等待进程退出...
+2026-05-18 12:03:55,589 INFO: 服务器已停止
+2026-05-18 12:03:55,591 INFO: 14.44.731.001 I srv    operator(): operator(): cleaning up before exit...
+2026-05-18 12:03:55,593 INFO: 进程已退出，返回码: 0
+2026-05-18 12:04:18,566 INFO: 选择模型文件: /home/macro/.lmstudio/models/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF/Qwen3.6-35B-A3B-uncensored-heretic-Q4_K_M.gguf
+2026-05-18 12:04:18,567 INFO: 文件大小: 20186.2 MB
+2026-05-18 12:04:20,246 INFO: 启动命令: /home/macro/Downloads/llama-b9204-bin-ubuntu-rocm-7.2-x64/llama-b9204/llama-server -m /home/macro/.lmstudio/models/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF/Qwen3.6-35B-A3B-uncensored-heretic-Q4_K_M.gguf -ngl 99 -t 10 -np 1 -b 512 -ub 512 --cache-ram 2048 --host 0.0.0.0 --port 8080 --no-mmap --mlock --flash-attn auto --temp 1.00 --top-p 1.00 --top-k 40 --presence-penalty 2.00 --repeat-penalty 1.00 --ctx-size 16384 --chat-template-kwargs {"enable_thinking": false} --jinja --n-predict 4096 --cache-type-k q4_0 --cache-type-v q4_0
+2026-05-18 12:04:20,254 INFO: 服务器已启动，等待日志...
+2026-05-18 12:04:20,429 INFO: 0.00.171.857 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+2026-05-18 12:04:20,431 INFO: 0.00.172.014 I log_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+2026-05-18 12:04:20,432 INFO: 0.00.172.016 I device_info:
+2026-05-18 12:04:20,432 INFO: 0.00.172.074 I   - ROCm0   : AMD Radeon Graphics (25600 MiB, 24529 MiB free)
+2026-05-18 12:04:20,432 INFO: 0.00.172.076 I   - CPU     : AMD Ryzen AI 9 H 365 w/ Radeon 880M (31200 MiB, 31200 MiB free)
+2026-05-18 12:04:20,433 INFO: 0.00.172.100 I system_info: n_threads = 10 (n_threads_batch = 10) / 20 | ROCm : NO_VMM = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |
+2026-05-18 12:04:20,433 INFO: 0.00.172.176 I srv          init: running without SSL
+2026-05-18 12:04:20,433 INFO: 0.00.172.210 I srv          init: using 19 threads for HTTP server
+2026-05-18 12:04:20,434 INFO: 0.00.172.278 I srv         start: binding port with default address family
+2026-05-18 12:04:20,434 INFO: 0.00.173.422 I srv          main: loading model
+2026-05-18 12:04:20,434 INFO: 0.00.173.424 I srv    load_model: loading model '/home/macro/.lmstudio/models/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF/Qwen3.6-35B-A3B-uncensored-heretic-Q4_K_M.gguf'
+2026-05-18 12:04:20,434 INFO: 0.00.173.447 I common_init_result: fitting params to device memory ...
+2026-05-18 12:04:20,435 INFO: 0.00.173.449 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+2026-05-18 12:04:22,258 INFO: 服务器就绪，可使用「更新推理参数」功能
+2026-05-18 12:04:38,864 INFO: 0.18.605.449 W llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+2026-05-18 12:04:38,954 INFO: 0.18.696.401 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+2026-05-18 12:04:39,583 INFO: 0.19.323.146 I srv    load_model: initializing slots, n_slots = 1
+2026-05-18 12:04:40,191 INFO: 0.19.932.533 W srv    load_model: speculative decoding will use checkpoints
+2026-05-18 12:04:40,192 INFO: 0.19.932.538 W common_speculative_init: no implementations specified for speculative decoding
+2026-05-18 12:04:40,193 INFO: 0.19.932.539 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+2026-05-18 12:04:40,193 INFO: 0.19.932.617 I srv    load_model: prompt cache is enabled, size limit: 2048 MiB
+2026-05-18 12:04:40,193 INFO: 0.19.932.618 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+2026-05-18 12:04:40,194 INFO: 0.19.932.618 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+2026-05-18 12:04:40,194 INFO: 0.19.932.632 W srv          init: --cache-idle-slots requires --kv-unified, disabling
+2026-05-18 12:04:40,200 INFO: 0.19.942.000 I init: chat template, example_format: '<|im_start|>system
+2026-05-18 12:04:40,200 INFO: You are a helpful assistant<|im_end|>
+2026-05-18 12:04:40,201 INFO: <|im_start|>user
+2026-05-18 12:04:40,201 INFO: Hello<|im_end|>
+2026-05-18 12:04:40,201 INFO: <|im_start|>assistant
+2026-05-18 12:04:40,201 INFO: Hi there<|im_end|>
+2026-05-18 12:04:40,202 INFO: <|im_start|>user
+2026-05-18 12:04:40,202 INFO: How are you?<|im_end|>
+2026-05-18 12:04:40,202 INFO: <|im_start|>assistant
+2026-05-18 12:04:40,203 INFO: <think>
+2026-05-18 12:04:40,203 INFO: 
+2026-05-18 12:04:40,203 INFO: </think>
+2026-05-18 12:04:40,203 INFO: 
+2026-05-18 12:04:40,203 INFO: '
+2026-05-18 12:04:40,207 INFO: 0.19.948.851 I srv          init: init: chat template, thinking = 1
+2026-05-18 12:04:40,207 INFO: 0.19.948.875 I srv          main: model loaded
+2026-05-18 12:04:40,207 INFO: 0.19.948.877 I srv          main: server is listening on http://0.0.0.0:8080
+2026-05-18 12:04:40,208 INFO: 0.19.948.880 I srv  update_slots: all slots are idle
+2026-05-18 12:04:53,592 INFO: 0.33.334.119 I srv  params_from_: Chat format: peg-native
+2026-05-18 12:04:53,593 INFO: 0.33.334.247 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+2026-05-18 12:04:53,594 INFO: 0.33.334.249 I srv  get_availabl: updating prompt cache
+2026-05-18 12:04:53,594 INFO: 0.33.334.252 I srv          load:  - looking for better prompt, base f_keep = -1.000, sim = 0.000
+2026-05-18 12:04:53,595 INFO: 0.33.334.255 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 2048.000 MiB, 16384 tokens, 2147483648 est)
+2026-05-18 12:04:53,595 INFO: 0.33.334.256 I srv  get_availabl: prompt cache update took 0.01 ms
+2026-05-18 12:04:53,595 INFO: 0.33.334.310 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+2026-05-18 12:04:55,279 INFO: 0.35.020.959 I slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 347, pos_max = 347, n_tokens = 348, size = 62.813 MiB)
+2026-05-18 12:04:57,537 INFO: 0.37.279.004 I slot create_check: id  0 | task 0 | created context checkpoint 2 of 32 (pos_min = 855, pos_max = 855, n_tokens = 856, size = 62.813 MiB)
+2026-05-18 12:05:02,057 INFO: 0.41.798.395 I slot print_timing: id  0 | task 0 | n_decoded =    100, tg =  22.58 t/s
+2026-05-18 12:05:05,100 INFO: 0.44.842.101 I slot print_timing: id  0 | task 0 | n_decoded =    168, tg =  22.48 t/s
+2026-05-18 12:05:08,085 INFO: 0.47.790.189 I slot print_timing: id  0 | task 0 |
+2026-05-18 12:05:08,086 INFO: prompt eval time =    4035.75 ms /   860 tokens (    4.69 ms per token,   213.10 tokens per second)
+2026-05-18 12:05:08,087 INFO: eval time =   10420.10 ms /   233 tokens (   44.72 ms per token,    22.36 tokens per second)
+2026-05-18 12:05:08,088 INFO: total time =   14455.85 ms /  1093 tokens
+2026-05-18 12:05:08,088 INFO: 0.47.790.253 I slot      release: id  0 | task 0 | stop processing: n_tokens = 1092, truncated = 0
+2026-05-18 12:05:08,088 INFO: 0.47.790.261 I srv  update_slots: all slots are idle
+2026-05-18 12:05:08,104 INFO: 0.47.846.212 I srv  params_from_: Chat format: peg-native
+2026-05-18 12:05:08,104 INFO: 0.47.846.348 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 5532666188
+2026-05-18 12:05:08,105 INFO: 0.47.846.350 I srv  get_availabl: updating prompt cache
+2026-05-18 12:05:08,105 INFO: 0.47.846.405 W srv   prompt_save:  - saving prompt with length 1092, total state size = 68.833 MiB (draft: 0.000 MiB)
+2026-05-18 12:05:08,145 INFO: 0.47.887.155 I srv          load:  - looking for better prompt, base f_keep = 0.019, sim = 0.018
+2026-05-18 12:05:08,146 INFO: 0.47.887.161 I srv        update:  - cache state: 1 prompts, 194.459 MiB (limits: 2048.000 MiB, 16384 tokens, 16384 est)
+2026-05-18 12:05:08,147 INFO: 0.47.887.162 I srv        update:    - prompt 0x649aa064eb10:    1092 tokens, checkpoints:  2,   194.459 MiB
+2026-05-18 12:05:08,147 INFO: 0.47.887.164 I srv  get_availabl: prompt cache update took 40.81 ms
+2026-05-18 12:05:08,147 INFO: 0.47.887.262 I slot launch_slot_: id  0 | task 236 | processing task, is_child = 0
+2026-05-18 12:05:08,147 INFO: 0.47.887.271 W slot update_slots: id  0 | task 236 | n_past = 21, slot.prompt.tokens.size() = 1092, seq_id = 0, pos_min = 1091, n_swa = 0
+2026-05-18 12:05:08,148 INFO: 0.47.887.272 I slot update_slots: id  0 | task 236 | Checking checkpoint with [855, 855] against 21...
+2026-05-18 12:05:08,148 INFO: 0.47.887.272 I slot update_slots: id  0 | task 236 | Checking checkpoint with [347, 347] against 21...
+2026-05-18 12:05:08,148 INFO: 0.47.887.273 W slot update_slots: id  0 | task 236 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-05-18 12:05:08,149 INFO: 0.47.887.274 W slot update_slots: id  0 | task 236 | erased invalidated context checkpoint (pos_min = 347, pos_max = 347, n_tokens = 348, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+2026-05-18 12:05:08,149 INFO: 0.47.890.912 W slot update_slots: id  0 | task 236 | erased invalidated context checkpoint (pos_min = 855, pos_max = 855, n_tokens = 856, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+2026-05-18 12:05:11,043 INFO: 0.50.784.665 I slot create_check: id  0 | task 236 | created context checkpoint 1 of 32 (pos_min = 664, pos_max = 664, n_tokens = 665, size = 62.813 MiB)
+2026-05-18 12:05:13,314 INFO: 0.53.055.512 I slot create_check: id  0 | task 236 | created context checkpoint 2 of 32 (pos_min = 1172, pos_max = 1172, n_tokens = 1173, size = 62.813 MiB)
+2026-05-18 12:05:17,886 INFO: 0.57.627.874 I slot print_timing: id  0 | task 236 | n_decoded =    100, tg =  22.33 t/s
+2026-05-18 12:05:20,911 INFO: 1.00.652.102 I slot print_timing: id  0 | task 236 | n_decoded =    165, tg =  21.99 t/s
+2026-05-18 12:05:23,936 INFO: 1.03.677.707 I slot print_timing: id  0 | task 236 | n_decoded =    230, tg =  21.85 t/s
+2026-05-18 12:05:26,965 INFO: 1.06.706.980 I slot print_timing: id  0 | task 236 | n_decoded =    295, tg =  21.76 t/s
+2026-05-18 12:05:29,966 INFO: 1.09.708.482 I slot print_timing: id  0 | task 236 | n_decoded =    359, tg =  21.68 t/s
+2026-05-18 12:05:33,010 INFO: 1.12.752.041 I slot print_timing: id  0 | task 236 | n_decoded =    423, tg =  21.58 t/s
+2026-05-18 12:05:36,034 INFO: 1.15.775.957 I slot print_timing: id  0 | task 236 | n_decoded =    487, tg =  21.52 t/s
+2026-05-18 12:05:39,039 INFO: 1.18.781.096 I slot print_timing: id  0 | task 236 | n_decoded =    551, tg =  21.50 t/s
+2026-05-18 12:05:42,043 INFO: 1.21.784.077 I slot print_timing: id  0 | task 236 | n_decoded =    615, tg =  21.48 t/s
+2026-05-18 12:05:45,087 INFO: 1.24.829.496 I slot print_timing: id  0 | task 236 | n_decoded =    679, tg =  21.43 t/s
+2026-05-18 12:05:48,133 INFO: 1.27.875.131 I slot print_timing: id  0 | task 236 | n_decoded =    743, tg =  21.40 t/s
+2026-05-18 12:05:51,170 INFO: 1.30.912.786 I slot print_timing: id  0 | task 236 | n_decoded =    807, tg =  21.37 t/s
+2026-05-18 12:05:54,199 INFO: 1.33.941.882 I slot print_timing: id  0 | task 236 | n_decoded =    870, tg =  21.33 t/s
+2026-05-18 12:05:57,241 INFO: 1.36.983.829 I slot print_timing: id  0 | task 236 | n_decoded =    933, tg =  21.28 t/s
+2026-05-18 12:06:00,276 INFO: 1.40.018.158 I slot print_timing: id  0 | task 236 | n_decoded =    996, tg =  21.25 t/s
+2026-05-18 12:06:03,289 INFO: 1.43.031.611 I slot print_timing: id  0 | task 236 | n_decoded =   1058, tg =  21.21 t/s
+2026-05-18 12:06:06,325 INFO: 1.46.068.200 I slot print_timing: id  0 | task 236 | n_decoded =   1121, tg =  21.18 t/s
+2026-05-18 12:06:09,364 INFO: 1.49.107.052 I slot print_timing: id  0 | task 236 | n_decoded =   1183, tg =  21.14 t/s
+2026-05-18 12:06:12,408 INFO: 1.52.150.280 I slot print_timing: id  0 | task 236 | n_decoded =   1245, tg =  21.10 t/s
+2026-05-18 12:06:15,437 INFO: 1.55.179.730 I slot print_timing: id  0 | task 236 | n_decoded =   1307, tg =  21.07 t/s
+2026-05-18 12:06:18,442 INFO: 1.58.184.230 I slot print_timing: id  0 | task 236 | n_decoded =   1368, tg =  21.03 t/s
+2026-05-18 12:06:21,460 INFO: 2.01.202.736 I slot print_timing: id  0 | task 236 | n_decoded =   1429, tg =  21.00 t/s
+2026-05-18 12:06:24,475 INFO: 2.04.217.185 I slot print_timing: id  0 | task 236 | n_decoded =   1490, tg =  20.97 t/s
+2026-05-18 12:06:27,492 INFO: 2.07.234.853 I slot print_timing: id  0 | task 236 | n_decoded =   1551, tg =  20.94 t/s
+2026-05-18 12:06:30,534 INFO: 2.10.277.000 I slot print_timing: id  0 | task 236 | n_decoded =   1612, tg =  20.90 t/s
+2026-05-18 12:06:33,579 INFO: 2.13.322.244 I slot print_timing: id  0 | task 236 | n_decoded =   1673, tg =  20.87 t/s
+2026-05-18 12:06:36,581 INFO: 2.16.323.838 I slot print_timing: id  0 | task 236 | n_decoded =   1733, tg =  20.84 t/s
+2026-05-18 12:06:39,605 INFO: 2.19.348.037 I slot print_timing: id  0 | task 236 | n_decoded =   1793, tg =  20.80 t/s
+2026-05-18 12:06:42,611 INFO: 2.22.353.472 I slot print_timing: id  0 | task 236 | n_decoded =   1853, tg =  20.77 t/s
+2026-05-18 12:06:43,164 INFO: 2.22.907.114 I slot print_timing: id  0 | task 236 |
+2026-05-18 12:06:43,165 INFO: prompt eval time =    5261.79 ms /  1177 tokens (    4.47 ms per token,   223.69 tokens per second)
+2026-05-18 12:06:43,166 INFO: eval time =   89758.03 ms /  1864 tokens (   48.15 ms per token,    20.77 tokens per second)
+2026-05-18 12:06:43,166 INFO: total time =   95019.82 ms /  3041 tokens
+2026-05-18 12:06:43,167 INFO: 2.22.907.221 I slot      release: id  0 | task 236 | stop processing: n_tokens = 3040, truncated = 0
+2026-05-18 12:06:43,167 INFO: 2.22.907.242 I srv  update_slots: all slots are idle
+2026-05-18 12:06:43,194 INFO: 2.22.936.902 I srv  params_from_: Chat format: peg-native
+2026-05-18 12:06:43,195 INFO: 2.22.937.031 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 5627783156
+2026-05-18 12:06:43,195 INFO: 2.22.937.032 I srv  get_availabl: updating prompt cache
+2026-05-18 12:06:43,196 INFO: 2.22.937.099 W srv   prompt_save:  - saving prompt with length 3040, total state size = 79.571 MiB (draft: 0.000 MiB)
+2026-05-18 12:06:43,242 INFO: 2.22.985.058 I srv          load:  - looking for better prompt, base f_keep = 0.002, sim = 0.002
+2026-05-18 12:06:43,243 INFO: 2.22.985.068 I srv        update:  - cache state: 2 prompts, 399.656 MiB (limits: 2048.000 MiB, 16384 tokens, 21174 est)
+2026-05-18 12:06:43,243 INFO: 2.22.985.070 I srv        update:    - prompt 0x649aa064eb10:    1092 tokens, checkpoints:  2,   194.459 MiB
+2026-05-18 12:06:43,244 INFO: 2.22.985.070 I srv        update:    - prompt 0x649aa06ec520:    3040 tokens, checkpoints:  2,   205.197 MiB
+2026-05-18 12:06:43,244 INFO: 2.22.985.071 I srv  get_availabl: prompt cache update took 48.04 ms
+2026-05-18 12:06:43,244 INFO: 2.22.985.179 I slot launch_slot_: id  0 | task 2104 | processing task, is_child = 0
+2026-05-18 12:06:43,245 INFO: 2.22.985.191 W slot update_slots: id  0 | task 2104 | n_past = 5, slot.prompt.tokens.size() = 3040, seq_id = 0, pos_min = 3039, n_swa = 0
+2026-05-18 12:06:43,245 INFO: 2.22.985.192 I slot update_slots: id  0 | task 2104 | Checking checkpoint with [1172, 1172] against 5...
+2026-05-18 12:06:43,245 INFO: 2.22.985.192 I slot update_slots: id  0 | task 2104 | Checking checkpoint with [664, 664] against 5...
+2026-05-18 12:06:43,245 INFO: 2.22.985.193 W slot update_slots: id  0 | task 2104 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-05-18 12:06:43,245 INFO: 2.22.985.194 W slot update_slots: id  0 | task 2104 | erased invalidated context checkpoint (pos_min = 664, pos_max = 664, n_tokens = 665, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+2026-05-18 12:06:43,246 INFO: 2.22.988.763 W slot update_slots: id  0 | task 2104 | erased invalidated context checkpoint (pos_min = 1172, pos_max = 1172, n_tokens = 1173, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+2026-05-18 12:06:47,447 INFO: 2.27.189.391 I slot print_timing: id  0 | task 2104 | prompt processing, n_tokens =   1536, progress = 0.67, t =   4.20 s / 365.35 tokens per second
+2026-05-18 12:06:49,796 INFO: 2.29.538.430 I slot print_timing: id  0 | task 2104 | prompt processing, n_tokens =   1797, progress = 0.78, t =   6.55 s / 274.22 tokens per second
+2026-05-18 12:06:51,261 INFO: 2.31.003.484 I slot create_check: id  0 | task 2104 | created context checkpoint 1 of 32 (pos_min = 1796, pos_max = 1796, n_tokens = 1797, size = 62.813 MiB)
+2026-05-18 12:06:51,268 INFO: 2.31.010.676 I slot print_timing: id  0 | task 2104 | prompt processing, n_tokens =   2305, progress = 1.00, t =   8.03 s / 287.21 tokens per second
+2026-05-18 12:06:54,044 INFO: 2.33.787.109 I slot create_check: id  0 | task 2104 | created context checkpoint 2 of 32 (pos_min = 2304, pos_max = 2304, n_tokens = 2305, size = 62.813 MiB)
+2026-05-18 12:06:54,307 INFO: 2.34.049.375 I slot print_timing: id  0 | task 2104 |
+2026-05-18 12:06:54,307 INFO: prompt eval time =   10911.24 ms /  2309 tokens (    4.73 ms per token,   211.62 tokens per second)
+2026-05-18 12:06:54,308 INFO: eval time =     152.92 ms /     4 tokens (   38.23 ms per token,    26.16 tokens per second)
+2026-05-18 12:06:54,308 INFO: total time =   11064.17 ms /  2313 tokens
+2026-05-18 12:06:54,309 INFO: 2.34.049.513 I slot      release: id  0 | task 2104 | stop processing: n_tokens = 2312, truncated = 0
+2026-05-18 12:06:54,309 INFO: 2.34.049.526 I srv  update_slots: all slots are idle
+2026-05-18 12:06:54,325 INFO: 2.34.068.350 I srv  params_from_: Chat format: peg-native
+2026-05-18 12:06:54,326 INFO: 2.34.068.491 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 1.000 (> 0.100 thold), f_keep = 0.999
+2026-05-18 12:06:54,326 INFO: 2.34.068.558 I slot launch_slot_: id  0 | task 2114 | processing task, is_child = 0
+2026-05-18 12:06:54,327 INFO: 2.34.068.568 W slot update_slots: id  0 | task 2114 | n_past = 2309, slot.prompt.tokens.size() = 2312, seq_id = 0, pos_min = 2311, n_swa = 0
+2026-05-18 12:06:54,327 INFO: 2.34.068.569 I slot update_slots: id  0 | task 2114 | Checking checkpoint with [2304, 2304] against 2309...
+2026-05-18 12:06:54,329 INFO: 2.34.072.390 W slot update_slots: id  0 | task 2114 | restored context checkpoint (pos_min = 2304, pos_max = 2304, n_tokens = 2305, n_past = 2305, size = 62.813 MiB)
+2026-05-18 12:06:59,256 INFO: 2.38.999.140 I slot print_timing: id  0 | task 2114 | n_decoded =    100, tg =  20.76 t/s
+2026-05-18 12:07:02,266 INFO: 2.42.008.931 I slot print_timing: id  0 | task 2114 | n_decoded =    162, tg =  20.70 t/s
+2026-05-18 12:07:05,273 INFO: 2.45.016.075 I slot print_timing: id  0 | task 2114 | n_decoded =    224, tg =  20.68 t/s
+2026-05-18 12:07:08,319 INFO: 2.48.061.576 I slot print_timing: id  0 | task 2114 | n_decoded =    286, tg =  20.61 t/s
+2026-05-18 12:07:11,321 INFO: 2.51.064.049 I slot print_timing: id  0 | task 2114 | n_decoded =    347, tg =  20.55 t/s
+2026-05-18 12:07:14,368 INFO: 2.54.110.604 I slot print_timing: id  0 | task 2114 | n_decoded =    409, tg =  20.52 t/s
+2026-05-18 12:07:17,392 INFO: 2.57.134.794 I slot print_timing: id  0 | task 2114 | n_decoded =    470, tg =  20.48 t/s
+2026-05-18 12:07:20,413 INFO: 3.00.155.369 I slot print_timing: id  0 | task 2114 | n_decoded =    531, tg =  20.44 t/s
+2026-05-18 12:07:23,446 INFO: 3.03.188.581 I slot print_timing: id  0 | task 2114 | n_decoded =    592, tg =  20.41 t/s
+2026-05-18 12:07:26,477 INFO: 3.06.219.410 I slot print_timing: id  0 | task 2114 | n_decoded =    653, tg =  20.38 t/s
+2026-05-18 12:07:29,524 INFO: 3.09.267.270 I slot print_timing: id  0 | task 2114 | n_decoded =    714, tg =  20.35 t/s
+2026-05-18 12:07:32,526 INFO: 3.12.269.173 I slot print_timing: id  0 | task 2114 | n_decoded =    774, tg =  20.32 t/s
+2026-05-18 12:07:35,556 INFO: 3.15.298.559 I slot print_timing: id  0 | task 2114 | n_decoded =    834, tg =  20.28 t/s
+2026-05-18 12:07:38,590 INFO: 3.18.332.307 I slot print_timing: id  0 | task 2114 | n_decoded =    894, tg =  20.25 t/s
+2026-05-18 12:07:41,633 INFO: 3.21.375.406 I slot print_timing: id  0 | task 2114 | n_decoded =    954, tg =  20.21 t/s
+2026-05-18 12:07:44,672 INFO: 3.24.414.624 I slot print_timing: id  0 | task 2114 | n_decoded =   1014, tg =  20.19 t/s
+2026-05-18 12:07:47,702 INFO: 3.27.444.448 I slot print_timing: id  0 | task 2114 | n_decoded =   1073, tg =  20.15 t/s
+2026-05-18 12:07:50,713 INFO: 3.30.455.899 I slot print_timing: id  0 | task 2114 | n_decoded =   1132, tg =  20.12 t/s
+2026-05-18 12:07:53,740 INFO: 3.33.482.474 I slot print_timing: id  0 | task 2114 | n_decoded =   1191, tg =  20.08 t/s
+2026-05-18 12:07:56,750 INFO: 3.36.492.814 I slot print_timing: id  0 | task 2114 | n_decoded =   1250, tg =  20.06 t/s
+2026-05-18 12:07:59,779 INFO: 3.39.521.449 I slot print_timing: id  0 | task 2114 | n_decoded =   1309, tg =  20.03 t/s
+2026-05-18 12:08:02,820 INFO: 3.42.562.717 I slot print_timing: id  0 | task 2114 | n_decoded =   1368, tg =  20.01 t/s
+2026-05-18 12:08:05,832 INFO: 3.45.573.999 I slot print_timing: id  0 | task 2114 | n_decoded =   1426, tg =  19.97 t/s
+2026-05-18 12:08:08,879 INFO: 3.48.621.594 I slot print_timing: id  0 | task 2114 | n_decoded =   1485, tg =  19.95 t/s
+2026-05-18 12:08:11,898 INFO: 3.51.640.424 I slot print_timing: id  0 | task 2114 | n_decoded =   1543, tg =  19.92 t/s
+2026-05-18 12:08:14,949 INFO: 3.54.691.151 I slot print_timing: id  0 | task 2114 | n_decoded =   1601, tg =  19.89 t/s
+2026-05-18 12:08:17,995 INFO: 3.57.737.751 I slot print_timing: id  0 | task 2114 | n_decoded =   1659, tg =  19.85 t/s
+2026-05-18 12:08:21,039 INFO: 4.00.781.661 I slot print_timing: id  0 | task 2114 | n_decoded =   1717, tg =  19.83 t/s
+2026-05-18 12:08:24,082 INFO: 4.03.825.150 I slot print_timing: id  0 | task 2114 | n_decoded =   1775, tg =  19.80 t/s
+2026-05-18 12:08:27,106 INFO: 4.06.849.013 I slot print_timing: id  0 | task 2114 | n_decoded =   1832, tg =  19.77 t/s
+2026-05-18 12:08:30,128 INFO: 4.09.870.363 I slot print_timing: id  0 | task 2114 | n_decoded =   1889, tg =  19.74 t/s
+2026-05-18 12:08:33,148 INFO: 4.12.891.244 I slot print_timing: id  0 | task 2114 | n_decoded =   1946, tg =  19.71 t/s
+2026-05-18 12:08:36,171 INFO: 4.15.914.196 I slot print_timing: id  0 | task 2114 | n_decoded =   2003, tg =  19.69 t/s
+2026-05-18 12:08:39,216 INFO: 4.18.958.830 I slot print_timing: id  0 | task 2114 | n_decoded =   2060, tg =  19.66 t/s
+2026-05-18 12:08:42,260 INFO: 4.22.002.583 I slot print_timing: id  0 | task 2114 | n_decoded =   2117, tg =  19.63 t/s
+2026-05-18 12:08:45,304 INFO: 4.25.047.080 I slot print_timing: id  0 | task 2114 | n_decoded =   2174, tg =  19.61 t/s
+2026-05-18 12:08:48,344 INFO: 4.28.086.680 I slot print_timing: id  0 | task 2114 | n_decoded =   2230, tg =  19.58 t/s
+2026-05-18 12:08:50,106 INFO: 4.29.848.541 I slot print_timing: id  0 | task 2114 |
+2026-05-18 12:08:50,106 INFO: prompt eval time =     113.36 ms /     4 tokens (   28.34 ms per token,    35.28 tokens per second)
+2026-05-18 12:08:50,108 INFO: eval time =  115666.59 ms /  2263 tokens (   51.11 ms per token,    19.56 tokens per second)
+2026-05-18 12:08:50,108 INFO: total time =  115779.96 ms /  2267 tokens
+2026-05-18 12:08:50,108 INFO: 4.29.848.668 I slot      release: id  0 | task 2114 | stop processing: n_tokens = 4571, truncated = 0
+2026-05-18 12:08:50,108 INFO: 4.29.848.687 I srv  update_slots: all slots are idle
+2026-05-18 12:08:50,137 INFO: 4.29.880.347 I srv  params_from_: Chat format: peg-native
+2026-05-18 12:08:50,138 INFO: 4.29.880.531 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 5754724604
+2026-05-18 12:08:50,138 INFO: 4.29.880.533 I srv  get_availabl: updating prompt cache
+2026-05-18 12:08:50,139 INFO: 4.29.880.671 W srv   prompt_save:  - saving prompt with length 4571, total state size = 88.010 MiB (draft: 0.000 MiB)
+2026-05-18 12:08:50,184 INFO: 4.29.926.734 I srv          load:  - looking for better prompt, base f_keep = 0.001, sim = 0.009
+2026-05-18 12:08:50,184 INFO: 4.29.926.742 I srv        update:  - cache state: 3 prompts, 613.293 MiB (limits: 2048.000 MiB, 16384 tokens, 29062 est)
+2026-05-18 12:08:50,185 INFO: 4.29.926.743 I srv        update:    - prompt 0x649aa064eb10:    1092 tokens, checkpoints:  2,   194.459 MiB
+2026-05-18 12:08:50,185 INFO: 4.29.926.743 I srv        update:    - prompt 0x649aa06ec520:    3040 tokens, checkpoints:  2,   205.197 MiB
+2026-05-18 12:08:50,186 INFO: 4.29.926.744 I srv        update:    - prompt 0x649aa0b13920:    4571 tokens, checkpoints:  2,   213.636 MiB
+2026-05-18 12:08:50,186 INFO: 4.29.926.749 I srv  get_availabl: prompt cache update took 46.21 ms
+2026-05-18 12:08:50,186 INFO: 4.29.926.844 I slot launch_slot_: id  0 | task 4378 | processing task, is_child = 0
+2026-05-18 12:08:50,186 INFO: 4.29.926.856 W slot update_slots: id  0 | task 4378 | n_past = 5, slot.prompt.tokens.size() = 4571, seq_id = 0, pos_min = 4570, n_swa = 0
+2026-05-18 12:08:50,187 INFO: 4.29.926.857 I slot update_slots: id  0 | task 4378 | Checking checkpoint with [2304, 2304] against 5...
+2026-05-18 12:08:50,187 INFO: 4.29.926.858 I slot update_slots: id  0 | task 4378 | Checking checkpoint with [1796, 1796] against 5...
+2026-05-18 12:08:50,187 INFO: 4.29.926.858 W slot update_slots: id  0 | task 4378 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-05-18 12:08:50,188 INFO: 4.29.926.859 W slot update_slots: id  0 | task 4378 | erased invalidated context checkpoint (pos_min = 1796, pos_max = 1796, n_tokens = 1797, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+2026-05-18 12:08:50,188 INFO: 4.29.931.375 W slot update_slots: id  0 | task 4378 | erased invalidated context checkpoint (pos_min = 2304, pos_max = 2304, n_tokens = 2305, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+2026-05-18 12:08:50,442 INFO: 4.30.184.466 I slot create_check: id  0 | task 4378 | created context checkpoint 1 of 32 (pos_min = 28, pos_max = 28, n_tokens = 29, size = 62.813 MiB)
+2026-05-18 12:08:52,541 INFO: 4.32.284.015 I slot create_check: id  0 | task 4378 | created context checkpoint 2 of 32 (pos_min = 536, pos_max = 536, n_tokens = 537, size = 62.813 MiB)
+2026-05-18 12:08:56,906 INFO: 4.36.647.997 I slot print_timing: id  0 | task 4378 | n_decoded =    100, tg =  23.37 t/s
+2026-05-18 12:08:59,936 INFO: 4.39.677.790 I slot print_timing: id  0 | task 4378 | n_decoded =    170, tg =  23.26 t/s
+2026-05-18 12:09:02,942 INFO: 4.42.684.121 I slot print_timing: id  0 | task 4378 | n_decoded =    239, tg =  23.17 t/s
+2026-05-18 12:09:05,957 INFO: 4.45.700.187 I slot print_timing: id  0 | task 4378 | n_decoded =    307, tg =  23.03 t/s
+2026-05-18 12:09:08,976 INFO: 4.48.718.842 I slot print_timing: id  0 | task 4378 | n_decoded =    375, tg =  22.94 t/s
+2026-05-18 12:09:11,995 INFO: 4.51.737.257 I slot print_timing: id  0 | task 4378 | n_decoded =    443, tg =  22.87 t/s
+2026-05-18 12:09:15,008 INFO: 4.54.750.742 I slot print_timing: id  0 | task 4378 | n_decoded =    510, tg =  22.79 t/s
+2026-05-18 12:09:18,034 INFO: 4.57.777.176 I slot print_timing: id  0 | task 4378 | n_decoded =    576, tg =  22.67 t/s
+2026-05-18 12:09:21,075 INFO: 5.00.817.722 I slot print_timing: id  0 | task 4378 | n_decoded =    643, tg =  22.60 t/s
+2026-05-18 12:09:23,699 INFO: 5.03.441.683 I slot print_timing: id  0 | task 4378 |
+2026-05-18 12:09:23,700 INFO: prompt eval time =    2442.86 ms /   541 tokens (    4.52 ms per token,   221.46 tokens per second)
+2026-05-18 12:09:23,700 INFO: eval time =   31071.94 ms /   701 tokens (   44.33 ms per token,    22.56 tokens per second)
+2026-05-18 12:09:23,700 INFO: total time =   33514.81 ms /  1242 tokens
+2026-05-18 12:09:23,701 INFO: 5.03.441.742 I slot      release: id  0 | task 4378 | stop processing: n_tokens = 1241, truncated = 0
+2026-05-18 12:09:23,701 INFO: 5.03.441.760 I srv  update_slots: all slots are idle
+2026-05-18 12:09:23,732 INFO: 5.03.474.739 I srv  params_from_: Chat format: peg-native
+2026-05-18 12:09:23,732 INFO: 5.03.474.916 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 5788317678
+2026-05-18 12:09:23,733 INFO: 5.03.474.919 I srv  get_availabl: updating prompt cache
+2026-05-18 12:09:23,733 INFO: 5.03.474.961 W srv   prompt_save:  - saving prompt with length 1241, total state size = 69.654 MiB (draft: 0.000 MiB)
+2026-05-18 12:09:23,784 INFO: 5.03.526.411 I srv          load:  - looking for better prompt, base f_keep = 0.016, sim = 0.006
+2026-05-18 12:09:23,784 INFO: 5.03.526.422 I srv        update:  - cache state: 4 prompts, 808.573 MiB (limits: 2048.000 MiB, 16384 tokens, 25186 est)
+2026-05-18 12:09:23,784 INFO: 5.03.526.432 I srv        update:    - prompt 0x649aa064eb10:    1092 tokens, checkpoints:  2,   194.459 MiB
+2026-05-18 12:09:23,785 INFO: 5.03.526.433 I srv        update:    - prompt 0x649aa06ec520:    3040 tokens, checkpoints:  2,   205.197 MiB
+2026-05-18 12:09:23,785 INFO: 5.03.526.434 I srv        update:    - prompt 0x649aa0b13920:    4571 tokens, checkpoints:  2,   213.636 MiB
+2026-05-18 12:09:23,785 INFO: 5.03.526.434 I srv        update:    - prompt 0x649aa1292760:    1241 tokens, checkpoints:  2,   195.281 MiB
+2026-05-18 12:09:23,786 INFO: 5.03.526.436 I srv  get_availabl: prompt cache update took 51.52 ms
+2026-05-18 12:09:23,787 INFO: 5.03.526.549 I slot launch_slot_: id  0 | task 5082 | processing task, is_child = 0
+2026-05-18 12:09:23,787 INFO: 5.03.526.562 W slot update_slots: id  0 | task 5082 | n_past = 20, slot.prompt.tokens.size() = 1241, seq_id = 0, pos_min = 1240, n_swa = 0
+2026-05-18 12:09:23,787 INFO: 5.03.526.563 I slot update_slots: id  0 | task 5082 | Checking checkpoint with [536, 536] against 20...
+2026-05-18 12:09:23,788 INFO: 5.03.526.563 I slot update_slots: id  0 | task 5082 | Checking checkpoint with [28, 28] against 20...
+2026-05-18 12:09:23,789 INFO: 5.03.526.564 W slot update_slots: id  0 | task 5082 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-05-18 12:09:23,789 INFO: 5.03.526.565 W slot update_slots: id  0 | task 5082 | erased invalidated context checkpoint (pos_min = 28, pos_max = 28, n_tokens = 29, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+2026-05-18 12:09:23,789 INFO: 5.03.530.890 W slot update_slots: id  0 | task 5082 | erased invalidated context checkpoint (pos_min = 536, pos_max = 536, n_tokens = 537, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+2026-05-18 12:09:28,026 INFO: 5.07.768.230 I slot print_timing: id  0 | task 5082 | prompt processing, n_tokens =   1536, progress = 0.46, t =   4.24 s / 362.12 tokens per second
+2026-05-18 12:09:30,353 INFO: 5.10.095.427 I slot print_timing: id  0 | task 5082 | prompt processing, n_tokens =   2048, progress = 0.61, t =   6.57 s / 311.77 tokens per second
+2026-05-18 12:09:32,894 INFO: 5.12.636.300 I slot print_timing: id  0 | task 5082 | prompt processing, n_tokens =   2560, progress = 0.76, t =   9.11 s / 281.02 tokens per second
+2026-05-18 12:09:35,695 INFO: 5.15.437.448 I slot print_timing: id  0 | task 5082 | prompt processing, n_tokens =   2835, progress = 0.85, t =  11.91 s / 238.02 tokens per second
+2026-05-18 12:09:37,387 INFO: 5.17.129.493 I slot create_check: id  0 | task 5082 | created context checkpoint 1 of 32 (pos_min = 2834, pos_max = 2834, n_tokens = 2835, size = 62.813 MiB)
+2026-05-18 12:09:37,395 INFO: 5.17.137.576 I slot print_timing: id  0 | task 5082 | prompt processing, n_tokens =   3343, progress = 1.00, t =  13.61 s / 245.61 tokens per second
+2026-05-18 12:09:40,596 INFO: 5.20.338.430 I slot create_check: id  0 | task 5082 | created context checkpoint 2 of 32 (pos_min = 3342, pos_max = 3342, n_tokens = 3343, size = 62.813 MiB)
+2026-05-18 12:09:45,845 INFO: 5.25.587.792 I slot print_timing: id  0 | task 5082 | n_decoded =    100, tg =  19.50 t/s
+2026-05-18 12:09:48,847 INFO: 5.28.589.596 I slot print_timing: id  0 | task 5082 | n_decoded =    158, tg =  19.44 t/s
+2026-05-18 12:09:51,854 INFO: 5.31.596.729 I slot print_timing: id  0 | task 5082 | n_decoded =    216, tg =  19.40 t/s
+2026-05-18 12:09:54,896 INFO: 5.34.639.010 I slot print_timing: id  0 | task 5082 | n_decoded =    274, tg =  19.33 t/s
+2026-05-18 12:09:57,900 INFO: 5.37.641.411 I slot print_timing: id  0 | task 5082 | n_decoded =    331, tg =  19.27 t/s
+2026-05-18 12:10:00,941 INFO: 5.40.683.854 I slot print_timing: id  0 | task 5082 | n_decoded =    389, tg =  19.24 t/s
+2026-05-18 12:10:03,943 INFO: 5.43.686.204 I slot print_timing: id  0 | task 5082 | n_decoded =    446, tg =  19.20 t/s
+2026-05-18 12:10:06,964 INFO: 5.46.707.119 I slot print_timing: id  0 | task 5082 | n_decoded =    503, tg =  19.16 t/s
+2026-05-18 12:10:09,974 INFO: 5.49.717.060 I slot print_timing: id  0 | task 5082 | n_decoded =    559, tg =  19.11 t/s
+2026-05-18 12:10:13,012 INFO: 5.52.754.643 I slot print_timing: id  0 | task 5082 | n_decoded =    616, tg =  19.07 t/s
+2026-05-18 12:10:16,028 INFO: 5.55.771.254 I slot print_timing: id  0 | task 5082 | n_decoded =    673, tg =  19.06 t/s
+2026-05-18 12:10:19,044 INFO: 5.58.787.001 I slot print_timing: id  0 | task 5082 | n_decoded =    730, tg =  19.05 t/s
+2026-05-18 12:10:22,087 INFO: 6.01.830.046 I slot print_timing: id  0 | task 5082 | n_decoded =    787, tg =  19.02 t/s
+2026-05-18 12:10:25,137 INFO: 6.04.879.059 I slot print_timing: id  0 | task 5082 | n_decoded =    844, tg =  19.00 t/s
+2026-05-18 12:10:28,140 INFO: 6.07.882.817 I slot print_timing: id  0 | task 5082 | n_decoded =    900, tg =  18.98 t/s
+2026-05-18 12:10:31,186 INFO: 6.10.929.115 I slot print_timing: id  0 | task 5082 | n_decoded =    957, tg =  18.96 t/s
+2026-05-18 12:10:34,235 INFO: 6.13.978.097 I slot print_timing: id  0 | task 5082 | n_decoded =   1014, tg =  18.95 t/s
+2026-05-18 12:10:37,245 INFO: 6.16.987.374 I slot print_timing: id  0 | task 5082 | n_decoded =   1070, tg =  18.93 t/s
+2026-05-18 12:10:40,254 INFO: 6.19.997.359 I slot print_timing: id  0 | task 5082 | n_decoded =   1126, tg =  18.91 t/s
+2026-05-18 12:10:43,274 INFO: 6.23.017.086 I slot print_timing: id  0 | task 5082 | n_decoded =   1182, tg =  18.89 t/s
+2026-05-18 12:10:46,288 INFO: 6.26.030.772 I slot print_timing: id  0 | task 5082 | n_decoded =   1238, tg =  18.88 t/s
+2026-05-18 12:10:49,288 INFO: 6.29.031.063 I slot print_timing: id  0 | task 5082 | n_decoded =   1293, tg =  18.86 t/s
+2026-05-18 12:10:52,302 INFO: 6.32.044.427 I slot print_timing: id  0 | task 5082 | n_decoded =   1348, tg =  18.83 t/s
+2026-05-18 12:10:55,315 INFO: 6.35.057.714 I slot print_timing: id  0 | task 5082 | n_decoded =   1403, tg =  18.81 t/s
+2026-05-18 12:10:58,335 INFO: 6.38.077.887 I slot print_timing: id  0 | task 5082 | n_decoded =   1458, tg =  18.78 t/s
+2026-05-18 12:11:01,356 INFO: 6.41.098.704 I slot print_timing: id  0 | task 5082 | n_decoded =   1513, tg =  18.76 t/s
+2026-05-18 12:11:04,406 INFO: 6.44.148.711 I slot print_timing: id  0 | task 5082 | n_decoded =   1568, tg =  18.74 t/s
+2026-05-18 12:11:04,907 INFO: 6.44.649.710 I slot print_timing: id  0 | task 5082 |
+2026-05-18 12:11:04,908 INFO: prompt eval time =   16934.13 ms /  3347 tokens (    5.06 ms per token,   197.65 tokens per second)
+2026-05-18 12:11:04,909 INFO: eval time =   84189.00 ms /  1577 tokens (   53.39 ms per token,    18.73 tokens per second)
+2026-05-18 12:11:04,909 INFO: total time =  101123.13 ms /  4924 tokens
+2026-05-18 12:11:04,909 INFO: 6.44.649.897 I slot      release: id  0 | task 5082 | stop processing: n_tokens = 4923, truncated = 0
+2026-05-18 12:11:04,910 INFO: 6.44.649.915 I srv  update_slots: all slots are idle
+2026-05-18 12:11:47,213 INFO: 7.26.955.539 I srv  params_from_: Chat format: peg-native
+2026-05-18 12:11:47,213 INFO: 7.26.955.737 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 5889525832
+2026-05-18 12:11:47,214 INFO: 7.26.955.738 I srv  get_availabl: updating prompt cache
+2026-05-18 12:11:47,214 INFO: 7.26.955.822 W srv   prompt_save:  - saving prompt with length 4923, total state size = 89.950 MiB (draft: 0.000 MiB)
+2026-05-18 12:11:47,258 INFO: 7.27.000.780 I srv          load:  - looking for better prompt, base f_keep = 0.001, sim = 0.002
+2026-05-18 12:11:47,259 INFO: 7.27.000.788 I srv        update:  - cache state: 5 prompts, 1024.150 MiB (limits: 2048.000 MiB, 16384 tokens, 29729 est)
+2026-05-18 12:11:47,259 INFO: 7.27.000.790 I srv        update:    - prompt 0x649aa064eb10:    1092 tokens, checkpoints:  2,   194.459 MiB
+2026-05-18 12:11:47,259 INFO: 7.27.000.790 I srv        update:    - prompt 0x649aa06ec520:    3040 tokens, checkpoints:  2,   205.197 MiB
+2026-05-18 12:11:47,260 INFO: 7.27.000.791 I srv        update:    - prompt 0x649aa0b13920:    4571 tokens, checkpoints:  2,   213.636 MiB
+2026-05-18 12:11:47,260 INFO: 7.27.000.791 I srv        update:    - prompt 0x649aa1292760:    1241 tokens, checkpoints:  2,   195.281 MiB
+2026-05-18 12:11:47,261 INFO: 7.27.000.792 I srv        update:    - prompt 0x649aa0e702a0:    4923 tokens, checkpoints:  2,   215.577 MiB
+2026-05-18 12:11:47,261 INFO: 7.27.000.799 I srv  get_availabl: prompt cache update took 45.05 ms
+2026-05-18 12:11:47,261 INFO: 7.27.000.896 I slot launch_slot_: id  0 | task 6667 | processing task, is_child = 0
+2026-05-18 12:11:47,261 INFO: 7.27.000.907 W slot update_slots: id  0 | task 6667 | n_past = 5, slot.prompt.tokens.size() = 4923, seq_id = 0, pos_min = 4922, n_swa = 0
+2026-05-18 12:11:47,261 INFO: 7.27.000.908 I slot update_slots: id  0 | task 6667 | Checking checkpoint with [3342, 3342] against 5...
+2026-05-18 12:11:47,262 INFO: 7.27.000.909 I slot update_slots: id  0 | task 6667 | Checking checkpoint with [2834, 2834] against 5...
+2026-05-18 12:11:47,262 INFO: 7.27.000.909 W slot update_slots: id  0 | task 6667 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-05-18 12:11:47,262 INFO: 7.27.000.911 W slot update_slots: id  0 | task 6667 | erased invalidated context checkpoint (pos_min = 2834, pos_max = 2834, n_tokens = 2835, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+2026-05-18 12:11:47,263 INFO: 7.27.004.837 W slot update_slots: id  0 | task 6667 | erased invalidated context checkpoint (pos_min = 3342, pos_max = 3342, n_tokens = 3343, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+2026-05-18 12:11:51,500 INFO: 7.31.243.167 I slot print_timing: id  0 | task 6667 | prompt processing, n_tokens =   1536, progress = 0.67, t =   4.24 s / 362.07 tokens per second
+2026-05-18 12:11:53,913 INFO: 7.33.655.503 I slot print_timing: id  0 | task 6667 | prompt processing, n_tokens =   1781, progress = 0.78, t =   6.65 s / 267.63 tokens per second
+2026-05-18 12:11:55,453 INFO: 7.35.196.053 I slot create_check: id  0 | task 6667 | created context checkpoint 1 of 32 (pos_min = 1780, pos_max = 1780, n_tokens = 1781, size = 62.813 MiB)
+2026-05-18 12:11:55,462 INFO: 7.35.204.549 I slot print_timing: id  0 | task 6667 | prompt processing, n_tokens =   2289, progress = 1.00, t =   8.20 s / 279.02 tokens per second
+2026-05-18 12:11:58,225 INFO: 7.37.967.906 I slot create_check: id  0 | task 6667 | created context checkpoint 2 of 32 (pos_min = 2288, pos_max = 2288, n_tokens = 2289, size = 62.813 MiB)
+2026-05-18 12:12:03,226 INFO: 7.42.968.861 I slot print_timing: id  0 | task 6667 | n_decoded =    100, tg =  20.43 t/s
+2026-05-18 12:12:06,227 INFO: 7.45.970.146 I slot print_timing: id  0 | task 6667 | n_decoded =    161, tg =  20.39 t/s
+2026-05-18 12:12:09,239 INFO: 7.48.980.943 I slot print_timing: id  0 | task 6667 | n_decoded =    222, tg =  20.35 t/s
+2026-05-18 12:12:12,265 INFO: 7.52.007.560 I slot print_timing: id  0 | task 6667 | n_decoded =    283, tg =  20.31 t/s
+2026-05-18 12:12:15,311 INFO: 7.55.053.432 I slot print_timing: id  0 | task 6667 | n_decoded =    344, tg =  20.26 t/s
+2026-05-18 12:12:18,360 INFO: 7.58.102.905 I slot print_timing: id  0 | task 6667 | n_decoded =    405, tg =  20.22 t/s
+2026-05-18 12:12:21,360 INFO: 8.01.103.053 I slot print_timing: id  0 | task 6667 | n_decoded =    465, tg =  20.19 t/s
+2026-05-18 12:12:24,390 INFO: 8.04.133.177 I slot print_timing: id  0 | task 6667 | n_decoded =    526, tg =  20.18 t/s
+2026-05-18 12:12:27,437 INFO: 8.07.179.577 I slot print_timing: id  0 | task 6667 | n_decoded =    587, tg =  20.17 t/s
+2026-05-18 12:12:30,437 INFO: 8.10.179.788 I slot print_timing: id  0 | task 6667 | n_decoded =    647, tg =  20.15 t/s
+2026-05-18 12:12:33,441 INFO: 8.13.184.232 I slot print_timing: id  0 | task 6667 | n_decoded =    707, tg =  20.14 t/s
+2026-05-18 12:12:36,441 INFO: 8.16.184.281 I slot print_timing: id  0 | task 6667 | n_decoded =    767, tg =  20.13 t/s
+2026-05-18 12:12:39,486 INFO: 8.19.228.944 I slot print_timing: id  0 | task 6667 | n_decoded =    827, tg =  20.09 t/s
+2026-05-18 12:12:42,488 INFO: 8.22.230.548 I slot print_timing: id  0 | task 6667 | n_decoded =    886, tg =  20.06 t/s
+2026-05-18 12:12:45,535 INFO: 8.25.277.734 I slot print_timing: id  0 | task 6667 | n_decoded =    946, tg =  20.04 t/s
+2026-05-18 12:12:48,578 INFO: 8.28.320.608 I slot print_timing: id  0 | task 6667 | n_decoded =   1006, tg =  20.02 t/s
+2026-05-18 12:12:51,596 INFO: 8.31.338.359 I slot print_timing: id  0 | task 6667 | n_decoded =   1065, tg =  19.99 t/s
+2026-05-18 12:12:54,618 INFO: 8.34.360.571 I slot print_timing: id  0 | task 6667 | n_decoded =   1124, tg =  19.97 t/s
+2026-05-18 12:12:57,639 INFO: 8.37.382.097 I slot print_timing: id  0 | task 6667 | n_decoded =   1183, tg =  19.95 t/s
+2026-05-18 12:13:00,667 INFO: 8.40.409.746 I slot print_timing: id  0 | task 6667 | n_decoded =   1242, tg =  19.92 t/s
+2026-05-18 12:13:03,705 INFO: 8.43.448.041 I slot print_timing: id  0 | task 6667 | n_decoded =   1301, tg =  19.90 t/s
+2026-05-18 12:13:06,712 INFO: 8.46.454.345 I slot print_timing: id  0 | task 6667 | n_decoded =   1359, tg =  19.87 t/s
+2026-05-18 12:13:09,721 INFO: 8.49.463.807 I slot print_timing: id  0 | task 6667 | n_decoded =   1417, tg =  19.85 t/s
+2026-05-18 12:13:12,730 INFO: 8.52.470.907 I slot print_timing: id  0 | task 6667 | n_decoded =   1475, tg =  19.83 t/s
+2026-05-18 12:13:15,778 INFO: 8.55.520.156 I slot print_timing: id  0 | task 6667 | n_decoded =   1534, tg =  19.81 t/s
+2026-05-18 12:13:18,779 INFO: 8.58.521.494 I slot print_timing: id  0 | task 6667 | n_decoded =   1591, tg =  19.78 t/s
+2026-05-18 12:13:21,781 INFO: 9.01.524.248 I slot print_timing: id  0 | task 6667 | n_decoded =   1648, tg =  19.75 t/s
+2026-05-18 12:13:24,832 INFO: 9.04.574.085 I slot print_timing: id  0 | task 6667 | n_decoded =   1706, tg =  19.72 t/s
+2026-05-18 12:13:27,880 INFO: 9.07.623.037 I slot print_timing: id  0 | task 6667 | n_decoded =   1764, tg =  19.70 t/s
+2026-05-18 12:13:30,884 INFO: 9.10.626.928 I slot print_timing: id  0 | task 6667 | n_decoded =   1820, tg =  19.66 t/s
+2026-05-18 12:13:33,916 INFO: 9.13.658.284 I slot print_timing: id  0 | task 6667 | n_decoded =   1877, tg =  19.64 t/s
+2026-05-18 12:13:36,947 INFO: 9.16.689.757 I slot print_timing: id  0 | task 6667 | n_decoded =   1934, tg =  19.61 t/s
+2026-05-18 12:13:39,982 INFO: 9.19.725.059 I slot print_timing: id  0 | task 6667 | n_decoded =   1991, tg =  19.59 t/s
+2026-05-18 12:13:43,011 INFO: 9.22.752.890 I slot print_timing: id  0 | task 6667 | n_decoded =   2048, tg =  19.56 t/s
+2026-05-18 12:13:46,018 INFO: 9.25.759.564 I slot print_timing: id  0 | task 6667 | n_decoded =   2104, tg =  19.54 t/s
+2026-05-18 12:13:49,019 INFO: 9.28.761.283 I slot print_timing: id  0 | task 6667 | n_decoded =   2160, tg =  19.51 t/s
+2026-05-18 12:13:52,020 INFO: 9.31.762.152 I slot print_timing: id  0 | task 6667 | n_decoded =   2216, tg =  19.49 t/s
+2026-05-18 12:13:55,028 INFO: 9.34.770.252 I slot print_timing: id  0 | task 6667 | n_decoded =   2272, tg =  19.47 t/s
+2026-05-18 12:13:58,055 INFO: 9.37.797.602 I slot print_timing: id  0 | task 6667 | n_decoded =   2328, tg =  19.44 t/s
+2026-05-18 12:14:01,068 INFO: 9.40.810.653 I slot print_timing: id  0 | task 6667 | n_decoded =   2383, tg =  19.42 t/s
+2026-05-18 12:14:04,077 INFO: 9.43.819.549 I slot print_timing: id  0 | task 6667 | n_decoded =   2438, tg =  19.39 t/s
+2026-05-18 12:14:07,086 INFO: 9.46.828.449 I slot print_timing: id  0 | task 6667 | n_decoded =   2493, tg =  19.36 t/s
+2026-05-18 12:14:10,100 INFO: 9.49.842.667 I slot print_timing: id  0 | task 6667 | n_decoded =   2548, tg =  19.34 t/s
+2026-05-18 12:14:13,128 INFO: 9.52.871.004 I slot print_timing: id  0 | task 6667 | n_decoded =   2603, tg =  19.31 t/s
+2026-05-18 12:14:16,165 INFO: 9.55.907.606 I slot print_timing: id  0 | task 6667 | n_decoded =   2658, tg =  19.28 t/s
+2026-05-18 12:14:19,203 INFO: 9.58.945.385 I slot print_timing: id  0 | task 6667 | n_decoded =   2713, tg =  19.26 t/s
+2026-05-18 12:14:22,236 INFO: 10.01.978.755 I slot print_timing: id  0 | task 6667 | n_decoded =   2768, tg =  19.23 t/s
+2026-05-18 12:14:25,276 INFO: 10.05.018.884 I slot print_timing: id  0 | task 6667 | n_decoded =   2823, tg =  19.21 t/s
+2026-05-18 12:14:28,330 INFO: 10.08.073.020 I slot print_timing: id  0 | task 6667 | n_decoded =   2878, tg =  19.19 t/s
+2026-05-18 12:14:31,330 INFO: 10.11.073.025 I slot print_timing: id  0 | task 6667 | n_decoded =   2932, tg =  19.16 t/s
+2026-05-18 12:14:34,383 INFO: 10.14.126.096 I slot print_timing: id  0 | task 6667 | n_decoded =   2987, tg =  19.14 t/s
+2026-05-18 12:14:37,431 INFO: 10.17.173.688 I slot print_timing: id  0 | task 6667 | n_decoded =   3042, tg =  19.12 t/s
+2026-05-18 12:14:40,452 INFO: 10.20.195.228 I slot print_timing: id  0 | task 6667 | n_decoded =   3096, tg =  19.10 t/s
+2026-05-18 12:14:43,508 INFO: 10.23.251.000 I slot print_timing: id  0 | task 6667 | n_decoded =   3150, tg =  19.07 t/s
+2026-05-18 12:14:46,514 INFO: 10.26.256.504 I slot print_timing: id  0 | task 6667 | n_decoded =   3203, tg =  19.04 t/s
+2026-05-18 12:14:49,570 INFO: 10.29.311.645 I slot print_timing: id  0 | task 6667 | n_decoded =   3257, tg =  19.02 t/s
+2026-05-18 12:14:52,572 INFO: 10.32.314.401 I slot print_timing: id  0 | task 6667 | n_decoded =   3310, tg =  19.00 t/s
+2026-05-18 12:14:55,590 INFO: 10.35.332.759 I slot print_timing: id  0 | task 6667 | n_decoded =   3363, tg =  18.97 t/s
+2026-05-18 12:14:58,612 INFO: 10.38.354.798 I slot print_timing: id  0 | task 6667 | n_decoded =   3416, tg =  18.95 t/s
+2026-05-18 12:15:01,639 INFO: 10.41.381.382 I slot print_timing: id  0 | task 6667 | n_decoded =   3469, tg =  18.92 t/s
+2026-05-18 12:15:04,660 INFO: 10.44.403.036 I slot print_timing: id  0 | task 6667 | n_decoded =   3522, tg =  18.90 t/s
+2026-05-18 12:15:07,692 INFO: 10.47.434.742 I slot print_timing: id  0 | task 6667 | n_decoded =   3575, tg =  18.88 t/s
+2026-05-18 12:15:10,727 INFO: 10.50.469.342 I slot print_timing: id  0 | task 6667 | n_decoded =   3628, tg =  18.86 t/s
+2026-05-18 12:15:13,759 INFO: 10.53.501.715 I slot print_timing: id  0 | task 6667 | n_decoded =   3681, tg =  18.84 t/s
+2026-05-18 12:15:16,792 INFO: 10.56.535.017 I slot print_timing: id  0 | task 6667 | n_decoded =   3734, tg =  18.81 t/s
+2026-05-18 12:15:19,827 INFO: 10.59.569.353 I slot print_timing: id  0 | task 6667 | n_decoded =   3787, tg =  18.79 t/s
+2026-05-18 12:15:22,865 INFO: 11.02.608.099 I slot print_timing: id  0 | task 6667 | n_decoded =   3840, tg =  18.77 t/s
+2026-05-18 12:15:25,866 INFO: 11.05.609.216 I slot print_timing: id  0 | task 6667 | n_decoded =   3891, tg =  18.75 t/s
+2026-05-18 12:15:28,868 INFO: 11.08.610.642 I slot print_timing: id  0 | task 6667 | n_decoded =   3942, tg =  18.72 t/s
+2026-05-18 12:15:31,885 INFO: 11.11.627.472 I slot print_timing: id  0 | task 6667 | n_decoded =   3993, tg =  18.70 t/s
+2026-05-18 12:15:34,892 INFO: 11.14.635.031 I slot print_timing: id  0 | task 6667 | n_decoded =   4044, tg =  18.67 t/s
+2026-05-18 12:15:37,900 INFO: 11.17.643.276 I slot print_timing: id  0 | task 6667 | n_decoded =   4095, tg =  18.65 t/s
+2026-05-18 12:15:40,927 INFO: 11.20.669.452 I slot print_timing: id  0 | task 6667 | n_decoded =   4146, tg =  18.63 t/s
+2026-05-18 12:15:43,944 INFO: 11.23.686.255 I slot print_timing: id  0 | task 6667 | n_decoded =   4197, tg =  18.60 t/s
+2026-05-18 12:15:46,966 INFO: 11.26.707.911 I slot print_timing: id  0 | task 6667 | n_decoded =   4248, tg =  18.58 t/s
+2026-05-18 12:15:49,992 INFO: 11.29.734.750 I slot print_timing: id  0 | task 6667 | n_decoded =   4299, tg =  18.56 t/s
+2026-05-18 12:15:53,019 INFO: 11.32.761.655 I slot print_timing: id  0 | task 6667 | n_decoded =   4350, tg =  18.54 t/s
+2026-05-18 12:15:56,064 INFO: 11.35.806.103 I slot print_timing: id  0 | task 6667 | n_decoded =   4401, tg =  18.51 t/s
+2026-05-18 12:15:59,097 INFO: 11.38.839.452 I slot print_timing: id  0 | task 6667 | n_decoded =   4452, tg =  18.49 t/s
+2026-05-18 12:16:02,134 INFO: 11.41.875.917 I slot print_timing: id  0 | task 6667 | n_decoded =   4503, tg =  18.47 t/s
+2026-05-18 12:16:05,189 INFO: 11.44.931.923 I slot print_timing: id  0 | task 6667 | n_decoded =   4554, tg =  18.45 t/s
+2026-05-18 12:16:08,195 INFO: 11.47.937.409 I slot print_timing: id  0 | task 6667 | n_decoded =   4604, tg =  18.43 t/s
+2026-05-18 12:16:11,251 INFO: 11.50.993.362 I slot print_timing: id  0 | task 6667 | n_decoded =   4655, tg =  18.41 t/s
+2026-05-18 12:16:14,253 INFO: 11.53.994.479 I slot print_timing: id  0 | task 6667 | n_decoded =   4706, tg =  18.39 t/s
+2026-05-18 12:16:17,287 INFO: 11.57.028.293 I slot print_timing: id  0 | task 6667 | n_decoded =   4757, tg =  18.37 t/s
+2026-05-18 12:16:20,300 INFO: 12.00.042.966 I slot print_timing: id  0 | task 6667 | n_decoded =   4808, tg =  18.35 t/s
+2026-05-18 12:16:23,316 INFO: 12.03.057.600 I slot print_timing: id  0 | task 6667 | n_decoded =   4859, tg =  18.34 t/s
+2026-05-18 12:16:26,341 INFO: 12.06.083.958 I slot print_timing: id  0 | task 6667 | n_decoded =   4909, tg =  18.32 t/s
+2026-05-18 12:16:29,371 INFO: 12.09.113.321 I slot print_timing: id  0 | task 6667 | n_decoded =   4960, tg =  18.30 t/s
+2026-05-18 12:16:32,392 INFO: 12.12.134.314 I slot print_timing: id  0 | task 6667 | n_decoded =   5011, tg =  18.28 t/s
+2026-05-18 12:16:35,415 INFO: 12.15.157.518 I slot print_timing: id  0 | task 6667 | n_decoded =   5062, tg =  18.27 t/s
+2026-05-18 12:16:38,449 INFO: 12.18.191.378 I slot print_timing: id  0 | task 6667 | n_decoded =   5113, tg =  18.25 t/s
+2026-05-18 12:16:41,491 INFO: 12.21.233.832 I slot print_timing: id  0 | task 6667 | n_decoded =   5164, tg =  18.24 t/s
+2026-05-18 12:16:44,513 INFO: 12.24.254.994 I slot print_timing: id  0 | task 6667 | n_decoded =   5215, tg =  18.22 t/s
+2026-05-18 12:16:47,570 INFO: 12.27.311.896 I slot print_timing: id  0 | task 6667 | n_decoded =   5266, tg =  18.21 t/s
+2026-05-18 12:16:50,588 INFO: 12.30.330.633 I slot print_timing: id  0 | task 6667 | n_decoded =   5317, tg =  18.19 t/s
+2026-05-18 12:16:53,599 INFO: 12.33.341.847 I slot print_timing: id  0 | task 6667 | n_decoded =   5368, tg =  18.18 t/s
+2026-05-18 12:16:56,636 INFO: 12.36.378.424 I slot print_timing: id  0 | task 6667 | n_decoded =   5418, tg =  18.16 t/s
+2026-05-18 12:16:59,727 INFO: 12.39.434.299 I slot print_timing: id  0 | task 6667 | n_decoded =   5468, tg =  18.14 t/s
+2026-05-18 12:17:02,704 INFO: 12.42.446.506 I slot print_timing: id  0 | task 6667 | n_decoded =   5517, tg =  18.13 t/s
+2026-05-18 12:17:05,756 INFO: 12.45.499.260 I slot print_timing: id  0 | task 6667 | n_decoded =   5566, tg =  18.11 t/s
+2026-05-18 12:17:08,814 INFO: 12.48.556.797 I slot print_timing: id  0 | task 6667 | n_decoded =   5615, tg =  18.08 t/s
+2026-05-18 12:17:11,858 INFO: 12.51.600.533 I slot print_timing: id  0 | task 6667 | n_decoded =   5664, tg =  18.07 t/s
+2026-05-18 12:17:14,906 INFO: 12.54.648.872 I slot print_timing: id  0 | task 6667 | n_decoded =   5713, tg =  18.05 t/s
+2026-05-18 12:17:17,922 INFO: 12.57.664.325 I slot print_timing: id  0 | task 6667 | n_decoded =   5762, tg =  18.03 t/s
+2026-05-18 12:17:20,950 INFO: 13.00.693.187 I slot print_timing: id  0 | task 6667 | n_decoded =   5811, tg =  18.01 t/s
+2026-05-18 12:17:23,971 INFO: 13.03.713.267 I slot print_timing: id  0 | task 6667 | n_decoded =   5860, tg =  18.00 t/s
+2026-05-18 12:17:27,038 INFO: 13.06.780.956 I slot print_timing: id  0 | task 6667 | n_decoded =   5909, tg =  17.98 t/s
+2026-05-18 12:17:30,071 INFO: 13.09.813.352 I slot print_timing: id  0 | task 6667 | n_decoded =   5958, tg =  17.96 t/s
+2026-05-18 12:17:33,101 INFO: 13.12.843.966 I slot print_timing: id  0 | task 6667 | n_decoded =   6007, tg =  17.94 t/s
+2026-05-18 12:17:36,119 INFO: 13.15.861.304 I slot print_timing: id  0 | task 6667 | n_decoded =   6056, tg =  17.93 t/s
+2026-05-18 12:17:39,127 INFO: 13.18.869.418 I slot print_timing: id  0 | task 6667 | n_decoded =   6105, tg =  17.91 t/s
+2026-05-18 12:17:42,141 INFO: 13.21.883.615 I slot print_timing: id  0 | task 6667 | n_decoded =   6154, tg =  17.90 t/s
+2026-05-18 12:17:45,168 INFO: 13.24.910.784 I slot print_timing: id  0 | task 6667 | n_decoded =   6202, tg =  17.88 t/s
+2026-05-18 12:17:48,188 INFO: 13.27.931.087 I slot print_timing: id  0 | task 6667 | n_decoded =   6250, tg =  17.86 t/s
+2026-05-18 12:17:51,244 INFO: 13.30.985.672 I slot print_timing: id  0 | task 6667 | n_decoded =   6298, tg =  17.85 t/s
+2026-05-18 12:17:54,276 INFO: 13.34.018.456 I slot print_timing: id  0 | task 6667 | n_decoded =   6346, tg =  17.83 t/s
+2026-05-18 12:17:57,292 INFO: 13.37.034.759 I slot print_timing: id  0 | task 6667 | n_decoded =   6394, tg =  17.81 t/s
+2026-05-18 12:18:00,317 INFO: 13.40.059.527 I slot print_timing: id  0 | task 6667 | n_decoded =   6441, tg =  17.79 t/s
+2026-05-18 12:18:03,317 INFO: 13.43.059.757 I slot print_timing: id  0 | task 6667 | n_decoded =   6488, tg =  17.78 t/s
+2026-05-18 12:18:04,833 INFO: 13.44.575.871 I slot print_timing: id  0 | task 6667 |
+2026-05-18 12:18:04,834 INFO: prompt eval time =   11072.55 ms /  2293 tokens (    4.83 ms per token,   207.09 tokens per second)
+2026-05-18 12:18:04,835 INFO: eval time =  366502.41 ms /  6512 tokens (   56.28 ms per token,    17.77 tokens per second)
+2026-05-18 12:18:04,836 INFO: total time =  377574.95 ms /  8805 tokens
+2026-05-18 12:18:04,836 INFO: 13.44.576.020 I slot      release: id  0 | task 6667 | stop processing: n_tokens = 8804, truncated = 0
+2026-05-18 12:18:04,837 INFO: 13.44.576.071 I srv  update_slots: all slots are idle
+2026-05-18 12:21:43,405 INFO: 发送终止信号，等待进程退出...
+2026-05-18 12:21:44,800 INFO: 服务器已停止
+2026-05-18 12:21:44,807 INFO: 17.23.134.954 I srv    operator(): operator(): cleaning up before exit...
+2026-05-18 12:21:44,815 INFO: 进程已退出，返回码: 0
